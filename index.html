@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="株式会社つきひ オンライン本人確認手続きの試作画面"
+    >
+    <meta name="theme-color" content="#234d45">
+    <title>オンライン本人確認 | 株式会社つきひ</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./ekyc-config.js"></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へ移動</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="https://tsukihi-c.jp/" aria-label="つきひセレモニー トップページ">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M28.8 8.2c-7.2 1.4-12.6 7.7-12.6 15.3 0 8.6 7 15.6 15.6 15.6 3 0 5.8-.8 8.2-2.3A17.2 17.2 0 1 1 28.8 8.2Z" />
+              <path class="mark-leaf" d="M30.3 17.1c4.8.3 8.1 2.4 10.1 6.3-4.9.7-8.5-.9-10.8-4.7l.7-1.6Z" />
+            </svg>
+          </span>
+          <span>
+            <strong>つきひセレモニー</strong>
+            <small>株式会社つきひ</small>
+          </span>
+        </a>
+
+        <div class="header-support">
+          <span class="support-label">お困りのときは</span>
+          <a href="tel:0344003108">03&#8209;4400&#8209;3108</a>
+          <span>24時間・365日</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <p class="eyebrow">ONLINE IDENTITY VERIFICATION</p>
+            <h1>オンライン本人確認の<br class="mobile-only">お手続き</h1>
+            <p class="hero-copy">
+              安全にお手続きを進めるため、ご本人さまの情報と確認書類をご用意ください。
+              所要時間の目安は約5分です。
+            </p>
+          </div>
+          <div class="secure-card" role="note" aria-label="安全な通信について">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M10 14V9a6 6 0 0 1 12 0v5" />
+              <rect x="6.5" y="13.5" width="19" height="15" rx="3" />
+              <path d="M16 19v4" />
+            </svg>
+            <div>
+              <strong>SSL暗号化通信</strong>
+              <span>入力情報は暗号化して送信されます</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="prototype-banner" role="status">
+        <span>試作版</span>
+        この画面から実際の本人確認データが送信されることはありません
+      </div>
+
+      <nav class="progress" aria-label="お手続きの進捗">
+        <ol>
+          <li class="is-active" data-progress-step="1" aria-current="step">
+            <span class="step-number">1</span>
+            <span>お客さま情報</span>
+          </li>
+          <li data-progress-step="2">
+            <span class="step-number">2</span>
+            <span>重要事項の確認</span>
+          </li>
+          <li data-progress-step="3">
+            <span class="step-number">3</span>
+            <span>本人確認</span>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="page-shell">
+        <noscript>
+          <div class="notice notice-error">
+            お手続きを進めるにはJavaScriptを有効にしてください。
+          </div>
+        </noscript>
+
+        <section class="step-panel is-active" data-step-panel="1" aria-labelledby="step1-title">
+          <div class="panel-heading">
+            <p class="panel-kicker">STEP 1</p>
+            <h2 id="step1-title">お客さま情報の入力</h2>
+            <p>本人確認書類に記載されている内容と同じ情報をご入力ください。</p>
+          </div>
+
+          <div class="notice">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 10v6M12 7.2v.2" />
+            </svg>
+            <p>
+              <strong>試作時のお願い</strong>
+              実在する個人情報は入力しないでください。入力内容はブラウザ内だけで扱われ、保存されません。
+            </p>
+          </div>
+
+          <form id="application-form" novalidate>
+            <fieldset>
+              <legend>お申込み内容</legend>
+
+              <div class="field full-width">
+                <label for="procedureType">
+                  お手続きの種類
+                  <span class="required">必須</span>
+                </label>
+                <div class="select-wrap">
+                  <select id="procedureType" name="procedureType" required>
+                    <option value="">選択してください</option>
+                    <option value="事前相談・お見積り">事前相談・お見積り</option>
+                    <option value="生前契約のお申込み">生前契約のお申込み</option>
+                    <option value="サービスのお申込み">サービスのお申込み</option>
+                    <option value="その他のお手続き">その他のお手続き</option>
+                  </select>
+                </div>
+                <p class="field-error" data-error-for="procedureType"></p>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>ご本人さま情報</legend>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="fullName">
+                    お名前
+                    <span class="required">必須</span>
+                  </label>
+                  <input
+                    id="fullName"
+                    name="fullName"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="例）月日 花子"
+                    maxlength="100"
+                    required
+                  >
+                  <p class="field-hint">姓と名の間にスペースを入れてください</p>
+                  <p class="field-error" data-error-for="fullName"></p>
+                </div>
+
+                <div class="field">
+                  <label for="fullNameKana">
+                    フリガナ
+                    <span class="required">必須</span>
+                  </label>
+                  <input
+                    id="fullNameKana"
+                    name="fullNameKana"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="例）ツキヒ ハナコ"
+                    maxlength="100"
+                    pattern="^[ァ-ヶー・ 　]+$"
+                    required
+                  >
+                  <p class="field-hint">全角カタカナで入力してください</p>
+                  <p class="field-error" data-error-for="fullNameKana"></p>
+                </div>
+
+                <div class="field">
+                  <label for="birthdate">
+                    生年月日
+                    <span class="required">必須</span>
+                  </label>
+                  <input
+                    id="birthdate"
+                    name="birthdate"
+                    type="date"
+                    autocomplete="bday"
+                    required
+                  >
+                  <p class="field-error" data-error-for="birthdate"></p>
+                </div>
+
+                <div class="field">
+                  <label for="tel">
+                    電話番号
+                    <span class="required">必須</span>
+                  </label>
+                  <input
+                    id="tel"
+                    name="tel"
+                    type="tel"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    placeholder="例）09012345678"
+                    pattern="^[0-9-]{10,13}$"
+                    required
+                  >
+                  <p class="field-error" data-error-for="tel"></p>
+                </div>
+
+                <div class="field full-width">
+                  <label for="address">
+                    現住所
+                    <span class="required">必須</span>
+                  </label>
+                  <input
+                    id="address"
+                    name="address"
+                    type="text"
+                    autocomplete="address-line1"
+                    placeholder="例）東京都品川区荏原1-2-3 月日マンション101"
+                    maxlength="256"
+                    required
+                  >
+                  <p class="field-hint">本人確認書類に記載の住所を省略せず入力してください</p>
+                  <p class="field-error" data-error-for="address"></p>
+                </div>
+
+                <div class="field full-width">
+                  <label for="email">
+                    メールアドレス
+                    <span class="required">必須</span>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="例）hanako@example.jp"
+                    maxlength="100"
+                    required
+                  >
+                  <p class="field-error" data-error-for="email"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="button-row button-row-end">
+              <button class="button button-primary" type="submit">
+                重要事項を確認する
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="m7 4 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="step-panel" data-step-panel="2" aria-labelledby="step2-title" hidden>
+          <div class="panel-heading">
+            <p class="panel-kicker">STEP 2</p>
+            <h2 id="step2-title">重要事項のご確認</h2>
+            <p>内容を最後までお読みいただき、同意のうえ次へお進みください。</p>
+          </div>
+
+          <div class="draft-label">
+            <strong>試作用の文面です</strong>
+            本番公開前に、対象サービスの重要事項説明書へ差し替え、法務確認が必要です。
+          </div>
+
+          <article class="terms" id="terms-box" tabindex="0" aria-labelledby="terms-title">
+            <header>
+              <span>重要事項説明書（試作）</span>
+              <h3 id="terms-title">オンライン本人確認を伴うお手続きについて</h3>
+              <p>株式会社つきひ</p>
+            </header>
+
+            <section>
+              <h4>1. この説明書について</h4>
+              <p>
+                この文面は画面構成と同意フローを確認するための仮文です。実際の契約条件、料金、
+                キャンセル条件、役務の内容を定めるものではありません。本番環境では、お申込み対象の
+                サービスに対応した正式な重要事項説明書を掲載します。
+              </p>
+            </section>
+
+            <section>
+              <h4>2. オンライン本人確認の実施</h4>
+              <p>
+                お申込み手続きの安全性を確保するため、本人確認書類およびご本人の容貌をスマートフォン等で
+                撮影していただく場合があります。本人確認処理には、株式会社ショーケースが提供する
+                「ProTech ID Checker」の利用を予定しています。
+              </p>
+            </section>
+
+            <section>
+              <h4>3. 取り扱う情報</h4>
+              <p>
+                氏名、住所、生年月日、連絡先、本人確認書類の画像・ICチップから読み取った情報、
+                顔画像その他本人確認に必要な情報を取り扱う場合があります。取得項目、保存期間、
+                委託先での取扱いは、本番公開前に確定した内容を明示します。
+              </p>
+            </section>
+
+            <section>
+              <h4>4. 利用目的</h4>
+              <ul>
+                <li>ご本人さまからのお申込みであることの確認</li>
+                <li>契約およびサービス提供に必要な審査・連絡</li>
+                <li>不正利用の防止および安全なサービス運営</li>
+                <li>法令等に基づく本人確認および記録の保存</li>
+              </ul>
+            </section>
+
+            <section>
+              <h4>5. 外部サービスへの移動</h4>
+              <p>
+                「本人確認へ進む」を選択すると、株式会社ショーケースの本人確認画面が同じページ内に
+                表示されるか、同社が管理する安全な画面へ移動します。画面の案内に従って撮影・送信を
+                行ってください。途中で画面を閉じると、最初からやり直しとなる場合があります。
+              </p>
+            </section>
+
+            <section>
+              <h4>6. 推奨環境</h4>
+              <p>
+                カメラ付きスマートフォンと安定した通信環境をご用意ください。カメラへのアクセス許可が
+                必要です。対応OS・ブラウザは、本人確認サービス提供者の最新の推奨環境をご確認ください。
+              </p>
+            </section>
+
+            <section>
+              <h4>7. 個人情報の取扱い</h4>
+              <p>
+                株式会社つきひの個人情報保護方針と、本手続き用に別途提示する個人情報の取扱い事項を
+                ご確認ください。現在公開中の個人情報保護方針は、下記リンクから確認できます。
+              </p>
+              <p>
+                <a
+                  href="https://tsukihi-c.jp/_p/acre/28562/documents/%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E4%BF%9D%E8%AD%B7%E6%96%B9%E9%87%9D20250602.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  株式会社つきひ 個人情報保護方針（PDF）
+                </a>
+              </p>
+            </section>
+
+            <section>
+              <h4>8. お問い合わせ</h4>
+              <p>
+                株式会社つきひ　個人情報問合せ窓口<br>
+                〒142-0063 東京都品川区荏原6-11-5<br>
+                電話：03-4400-3108 / メール：info@tsukihi-c.jp
+              </p>
+            </section>
+
+            <p class="terms-end">以上</p>
+          </article>
+
+          <p class="scroll-guide" id="scroll-guide">
+            <span aria-hidden="true">↓</span>
+            最後までスクロールすると同意できます
+          </p>
+
+          <label class="agreement">
+            <input id="agreement" type="checkbox" disabled>
+            <span class="custom-checkbox" aria-hidden="true"></span>
+            <span>
+              重要事項説明書と個人情報の取扱いを確認し、内容に同意します
+              <small>書面を保存・印刷する場合は、正式版PDFへの導線を本番時に設置します。</small>
+            </span>
+          </label>
+
+          <div class="button-row">
+            <button class="button button-secondary" type="button" data-back-to="1">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m13 4-6 6 6 6" />
+              </svg>
+              入力内容へ戻る
+            </button>
+            <button class="button button-primary" id="go-to-ekyc" type="button" disabled>
+              本人確認へ進む
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7 4 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="step-panel" data-step-panel="3" aria-labelledby="step3-title" hidden>
+          <div class="panel-heading">
+            <p class="panel-kicker">STEP 3</p>
+            <h2 id="step3-title">オンライン本人確認</h2>
+            <p>画面の案内に従って本人確認を進めてください。</p>
+          </div>
+
+          <div id="ekyc-status" class="ekyc-status" aria-live="polite"></div>
+
+          <div id="ekyc" class="ekyc-mount">
+            <p></p>
+
+            <div class="mock-ekyc" id="mock-ekyc">
+              <div class="mock-vendor-bar">
+                <span>本人確認サービス</span>
+                <span class="demo-pill">DEMO</span>
+              </div>
+              <div class="mock-content">
+                <div class="phone-illustration" aria-hidden="true">
+                  <svg viewBox="0 0 120 140">
+                    <rect x="28" y="8" width="64" height="124" rx="12" />
+                    <rect x="35" y="23" width="50" height="89" rx="4" />
+                    <path d="M49 17h22" />
+                    <circle cx="60" cy="121" r="4" />
+                    <path class="scan-line" d="M43 52h34M43 82h34" />
+                    <path class="id-card" d="M43 58h34v19H43z" />
+                    <circle class="id-card" cx="51" cy="67.5" r="4" />
+                  </svg>
+                </div>
+                <p class="mock-kicker">ProTech ID Checker 接続イメージ</p>
+                <h3>本人確認書類をご用意ください</h3>
+                <p>
+                  本番ではこの領域にショーケース社の本人確認画面が表示されます。
+                  この試作ではカメラを起動せず、撮影データも送信しません。
+                </p>
+                <ul class="document-list">
+                  <li>マイナンバーカード</li>
+                  <li>運転免許証</li>
+                  <li>在留カードなど</li>
+                </ul>
+                <button class="button button-primary" id="simulate-complete" type="button">
+                  デモ本人確認を開始
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="m7 4 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <form id="ekyc-payload" class="visually-hidden" aria-hidden="true">
+            <button type="submit" tabindex="-1" hidden>送信</button>
+          </form>
+
+          <div class="button-row button-row-start">
+            <button class="button button-link" type="button" data-back-to="2">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m13 4-6 6 6 6" />
+              </svg>
+              重要事項へ戻る
+            </button>
+          </div>
+        </section>
+
+        <section class="step-panel completion-panel" data-step-panel="4" aria-labelledby="complete-title" hidden>
+          <div class="completion-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="28" />
+              <path d="m19 32 9 9 18-20" />
+            </svg>
+          </div>
+          <p class="panel-kicker">DEMO COMPLETE</p>
+          <h2 id="complete-title">本人確認の受付が完了しました</h2>
+          <p>
+            お手続きいただきありがとうございます。<br>
+            本番では受付番号、審査結果のご案内方法、次のお手続きをここに表示します。
+          </p>
+          <dl class="receipt">
+            <div>
+              <dt>受付番号</dt>
+              <dd id="receipt-number">DEMO-000000</dd>
+            </div>
+            <div>
+              <dt>受付日時</dt>
+              <dd id="receipt-date">—</dd>
+            </div>
+            <div>
+              <dt>受付状況</dt>
+              <dd><span class="status-chip">本人確認審査中（デモ）</span></dd>
+            </div>
+          </dl>
+          <div class="button-row button-row-center">
+            <button class="button button-secondary" id="restart-demo" type="button">
+              試作を最初から確認する
+            </button>
+            <a class="button button-primary" href="https://tsukihi-c.jp/">
+              公式サイトへ戻る
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7 4 6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <p>
+          <strong>株式会社つきひ</strong><br>
+          〒142-0063 東京都品川区荏原6-11-5
+        </p>
+        <nav aria-label="フッターナビゲーション">
+          <a href="https://tsukihi-c.jp/access">会社概要</a>
+          <a
+            href="https://tsukihi-c.jp/_p/acre/28562/documents/%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E4%BF%9D%E8%AD%B7%E6%96%B9%E9%87%9D20250602.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            個人情報保護方針
+          </a>
+          <a href="https://tsukihi-c.jp/contact">お問い合わせ</a>
+        </nav>
+      </div>
+      <small>© 株式会社つきひ</small>
+    </footer>
+  </body>
+</html>
