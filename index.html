@@ -5,10 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="株式会社つきひ オンライン本人確認手続きの試作画面"
+      content="株式会社つきひのSIMサービス。オンラインでお申込みから本人確認まで完結します。"
     >
-    <meta name="theme-color" content="#234d45">
-    <title>オンライン本人確認 | 株式会社つきひ</title>
+    <meta name="theme-color" content="#060a09">
+    <title>TSUKIHI SIM | つながるまでを、もっと軽く。</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
     <link rel="stylesheet" href="./styles.css">
     <script src="./ekyc-config.js"></script>
     <script src="./app.js" defer></script>
@@ -16,502 +22,770 @@
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="https://tsukihi-c.jp/" aria-label="つきひセレモニー トップページ">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 48 48" role="img">
-              <path d="M28.8 8.2c-7.2 1.4-12.6 7.7-12.6 15.3 0 8.6 7 15.6 15.6 15.6 3 0 5.8-.8 8.2-2.3A17.2 17.2 0 1 1 28.8 8.2Z" />
-              <path class="mark-leaf" d="M30.3 17.1c4.8.3 8.1 2.4 10.1 6.3-4.9.7-8.5-.9-10.8-4.7l.7-1.6Z" />
-            </svg>
-          </span>
-          <span>
-            <strong>つきひセレモニー</strong>
-            <small>株式会社つきひ</small>
-          </span>
-        </a>
+    <div class="page-loader" aria-hidden="true">
+      <span class="loader-word">TSUKIHI</span>
+      <span class="loader-line"></span>
+    </div>
 
-        <div class="header-support">
-          <span class="support-label">お困りのときは</span>
-          <a href="tel:0344003108">03&#8209;4400&#8209;3108</a>
-          <span>24時間・365日</span>
-        </div>
-      </div>
+    <header class="site-header" id="site-header" aria-label="サイトヘッダー">
+      <a class="site-brand" href="#top" aria-label="TSUKIHI ホーム">
+        <span class="brand-symbol" aria-hidden="true">
+          <span></span>
+        </span>
+        <span class="brand-word">TSUKIHI</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="メインナビゲーション">
+        <a href="#service">サービス</a>
+        <a href="#flow">発行までの流れ</a>
+        <a href="#security">本人確認</a>
+        <a href="#company">会社情報</a>
+      </nav>
+
+      <button class="header-apply" type="button" data-open-application>
+        SIMを申し込む
+        <span aria-hidden="true">↗</span>
+      </button>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="メニューを開く"
+      >
+        <span></span>
+        <span></span>
+      </button>
     </header>
 
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="モバイルナビゲーション">
+        <a href="#service">サービス</a>
+        <a href="#flow">発行までの流れ</a>
+        <a href="#security">本人確認</a>
+        <a href="#company">会社情報</a>
+      </nav>
+      <button class="mobile-apply" type="button" data-open-application>
+        SIMを申し込む
+      </button>
+    </div>
+
     <main id="main">
-      <section class="hero">
-        <div class="hero-inner">
-          <div>
-            <p class="eyebrow">ONLINE IDENTITY VERIFICATION</p>
-            <h1>オンライン本人確認の<br class="mobile-only">お手続き</h1>
-            <p class="hero-copy">
-              安全にお手続きを進めるため、ご本人さまの情報と確認書類をご用意ください。
-              所要時間の目安は約5分です。
-            </p>
-          </div>
-          <div class="secure-card" role="note" aria-label="安全な通信について">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M10 14V9a6 6 0 0 1 12 0v5" />
-              <rect x="6.5" y="13.5" width="19" height="15" rx="3" />
-              <path d="M16 19v4" />
-            </svg>
-            <div>
-              <strong>SSL暗号化通信</strong>
-              <span>入力情報は暗号化して送信されます</span>
+      <section class="hero" id="top" data-hero>
+        <div class="hero-sticky">
+          <div class="hero-glow hero-glow-one"></div>
+          <div class="hero-glow hero-glow-two"></div>
+          <div class="hero-grid" aria-hidden="true"></div>
+
+          <div class="hero-layout">
+            <div class="hero-copy">
+              <p class="hero-label">
+                <span>TSUKIHI SIM</span>
+                <span>ONLINE ISSUE</span>
+              </p>
+              <h1>
+                <span class="hero-line">つながるまでを、</span>
+                <span class="hero-line hero-line-accent">もっと軽く。</span>
+              </h1>
+              <p class="hero-lead">
+                選んで、申し込んで、本人確認。<br>
+                SIM発行に必要な手続きを、オンラインでひとつに。
+              </p>
+              <div class="hero-actions">
+                <button class="primary-cta" type="button" data-open-application>
+                  <span>SIMの発行手続きを始める</span>
+                  <span class="cta-arrow" aria-hidden="true">→</span>
+                </button>
+                <a class="text-link" href="#flow">
+                  発行までの流れを見る
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
             </div>
+
+            <div
+              class="sim-stage"
+              id="sim-stage"
+              role="img"
+              aria-label="電波が広がるTSUKIHI SIMカードのイメージ"
+            >
+              <div class="signal-field" aria-hidden="true">
+                <span class="signal-ring signal-ring-one"></span>
+                <span class="signal-ring signal-ring-two"></span>
+                <span class="signal-ring signal-ring-three"></span>
+              </div>
+              <div class="sim-shadow" aria-hidden="true"></div>
+              <div class="sim-card" id="sim-card">
+                <div class="sim-face sim-front">
+                  <div class="sim-topline">
+                    <span>TSUKIHI</span>
+                    <span>5G / LTE</span>
+                  </div>
+                  <div class="sim-chip" aria-hidden="true">
+                    <span class="chip-line chip-line-a"></span>
+                    <span class="chip-line chip-line-b"></span>
+                    <span class="chip-line chip-line-c"></span>
+                    <span class="chip-line chip-line-d"></span>
+                    <span class="chip-core"></span>
+                  </div>
+                  <p class="sim-wordmark">SIM</p>
+                  <div class="sim-meta">
+                    <span>CONNECTED<br>EVERYDAY</span>
+                    <span>JP<br>2026</span>
+                  </div>
+                </div>
+                <div class="sim-face sim-back"></div>
+              </div>
+              <p class="product-caption">
+                <span>01</span>
+                YOUR CONNECTION<br>STARTS HERE
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-scroll" aria-hidden="true">
+            <span>SCROLL TO CONNECT</span>
+            <span class="scroll-track"><span></span></span>
           </div>
         </div>
       </section>
 
-      <div class="prototype-banner" role="status">
-        <span>試作版</span>
-        この画面から実際の本人確認データが送信されることはありません
-      </div>
+      <section class="statement" id="service">
+        <div class="section-index reveal">
+          <span>SERVICE</span>
+          <span>01</span>
+        </div>
+        <div class="statement-copy reveal">
+          <p class="statement-small">通信の手続きは、もっとシンプルでいい。</p>
+          <h2>
+            申込みから本人確認まで、<br>
+            <span>迷わないSIM発行。</span>
+          </h2>
+        </div>
+        <div class="statement-detail reveal">
+          <p>
+            紙の申込書も、来店も不要。必要な情報を入力し、スマートフォンで本人確認を行えば、
+            発行手続きは完了です。1回線から複数回線まで、オンラインで受け付けます。
+          </p>
+          <button class="inline-apply" type="button" data-open-application>
+            今すぐ発行手続きへ
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
 
-      <nav class="progress" aria-label="お手続きの進捗">
-        <ol>
-          <li class="is-active" data-progress-step="1" aria-current="step">
-            <span class="step-number">1</span>
-            <span>お客さま情報</span>
+      <section class="service-proof" aria-label="サービスの特長">
+        <div class="proof-visual reveal">
+          <div class="phone-frame">
+            <div class="phone-speaker"></div>
+            <div class="phone-screen">
+              <div class="phone-status">
+                <span>9:41</span>
+                <span>5G&nbsp;&nbsp;●</span>
+              </div>
+              <div class="phone-connect">
+                <span class="connect-orb"></span>
+                <p>Connected</p>
+                <strong>TSUKIHI</strong>
+              </div>
+              <div class="phone-plan">
+                <span>STATUS</span>
+                <strong>発行準備中</strong>
+                <span class="phone-progress"><span></span></span>
+              </div>
+            </div>
+          </div>
+          <p class="visual-note">THE WHOLE PROCESS<br>IN YOUR HAND</p>
+        </div>
+
+        <div class="proof-list">
+          <article class="proof-item reveal">
+            <p class="proof-code">NO PAPER</p>
+            <h3>オンラインで完結</h3>
+            <p>入力、重要事項の確認、本人確認まで、スマートフォンひとつで進められます。</p>
+          </article>
+          <article class="proof-item reveal">
+            <p class="proof-code">ANY COUNT</p>
+            <h3>必要な回線数で</h3>
+            <p>1回線のお申込みから複数回線の発行相談まで、同じ窓口で受け付けます。</p>
+          </article>
+          <article class="proof-item reveal">
+            <p class="proof-code">SECURE ID</p>
+            <h3>安全な本人確認</h3>
+            <p>本人確認処理にはショーケース社のProTech ID Checkerを利用予定です。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="flow-section" id="flow">
+        <div class="flow-head">
+          <div class="section-index reveal">
+            <span>HOW IT WORKS</span>
+            <span>02</span>
+          </div>
+          <h2 class="reveal">
+            申し込んだら、<br>
+            あとは待つだけ。
+          </h2>
+          <p class="reveal">
+            発行までの現在地がわかる、4つのステップ。
+          </p>
+        </div>
+
+        <ol class="flow-list">
+          <li class="flow-item reveal">
+            <span class="flow-number">01</span>
+            <div>
+              <p class="flow-tag">APPLICATION</p>
+              <h3>申込情報を入力</h3>
+              <p>ご契約者情報、連絡先、希望回線数を入力します。</p>
+            </div>
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <path d="M14 8h20a4 4 0 0 1 4 4v28H10V12a4 4 0 0 1 4-4Z"></path>
+                <path d="M17 18h14M17 25h14M17 32h8"></path>
+              </svg>
+            </span>
           </li>
-          <li data-progress-step="2">
-            <span class="step-number">2</span>
-            <span>重要事項の確認</span>
+          <li class="flow-item reveal">
+            <span class="flow-number">02</span>
+            <div>
+              <p class="flow-tag">AGREEMENT</p>
+              <h3>重要事項を確認</h3>
+              <p>ご利用条件と個人情報の取扱いを確認し、同意します。</p>
+            </div>
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <path d="M12 7h19l6 6v28H12Z"></path>
+                <path d="M31 7v7h6M18 22h13M18 29h13M18 36h8"></path>
+              </svg>
+            </span>
           </li>
-          <li data-progress-step="3">
-            <span class="step-number">3</span>
-            <span>本人確認</span>
+          <li class="flow-item reveal">
+            <span class="flow-number">03</span>
+            <div>
+              <p class="flow-tag">eKYC</p>
+              <h3>オンライン本人確認</h3>
+              <p>本人確認書類と顔をスマートフォンのカメラで撮影します。</p>
+            </div>
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <rect x="8" y="10" width="32" height="28" rx="5"></rect>
+                <circle cx="20" cy="22" r="5"></circle>
+                <path d="M13 34c1-5 4-8 7-8s6 3 7 8M30 19h5M30 25h5"></path>
+              </svg>
+            </span>
+          </li>
+          <li class="flow-item reveal">
+            <span class="flow-number">04</span>
+            <div>
+              <p class="flow-tag">ISSUE</p>
+              <h3>審査・SIM発行</h3>
+              <p>確認完了後に発行準備を進め、ご登録の連絡先へご案内します。</p>
+            </div>
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <path d="M16 7h16l7 7v27H9V14Z"></path>
+                <path d="M32 7v8h7"></path>
+                <path d="m17 28 5 5 10-12"></path>
+              </svg>
+            </span>
           </li>
         </ol>
-      </nav>
+      </section>
 
-      <div class="page-shell">
-        <noscript>
-          <div class="notice notice-error">
-            お手続きを進めるにはJavaScriptを有効にしてください。
+      <section class="security-section" id="security">
+        <div class="security-signal" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <i></i>
+        </div>
+        <div class="security-copy reveal">
+          <div class="section-index section-index-light">
+            <span>IDENTITY &amp; SECURITY</span>
+            <span>03</span>
           </div>
-        </noscript>
-
-        <section class="step-panel is-active" data-step-panel="1" aria-labelledby="step1-title">
-          <div class="panel-heading">
-            <p class="panel-kicker">STEP 1</p>
-            <h2 id="step1-title">お客さま情報の入力</h2>
-            <p>本人確認書類に記載されている内容と同じ情報をご入力ください。</p>
-          </div>
-
-          <div class="notice">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 10v6M12 7.2v.2" />
-            </svg>
-            <p>
-              <strong>試作時のお願い</strong>
-              実在する個人情報は入力しないでください。入力内容はブラウザ内だけで扱われ、保存されません。
-            </p>
-          </div>
-
-          <form id="application-form" novalidate>
-            <fieldset>
-              <legend>お申込み内容</legend>
-
-              <div class="field full-width">
-                <label for="procedureType">
-                  お手続きの種類
-                  <span class="required">必須</span>
-                </label>
-                <div class="select-wrap">
-                  <select id="procedureType" name="procedureType" required>
-                    <option value="">選択してください</option>
-                    <option value="事前相談・お見積り">事前相談・お見積り</option>
-                    <option value="生前契約のお申込み">生前契約のお申込み</option>
-                    <option value="サービスのお申込み">サービスのお申込み</option>
-                    <option value="その他のお手続き">その他のお手続き</option>
-                  </select>
-                </div>
-                <p class="field-error" data-error-for="procedureType"></p>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>ご本人さま情報</legend>
-
-              <div class="form-grid">
-                <div class="field">
-                  <label for="fullName">
-                    お名前
-                    <span class="required">必須</span>
-                  </label>
-                  <input
-                    id="fullName"
-                    name="fullName"
-                    type="text"
-                    autocomplete="name"
-                    placeholder="例）月日 花子"
-                    maxlength="100"
-                    required
-                  >
-                  <p class="field-hint">姓と名の間にスペースを入れてください</p>
-                  <p class="field-error" data-error-for="fullName"></p>
-                </div>
-
-                <div class="field">
-                  <label for="fullNameKana">
-                    フリガナ
-                    <span class="required">必須</span>
-                  </label>
-                  <input
-                    id="fullNameKana"
-                    name="fullNameKana"
-                    type="text"
-                    autocomplete="off"
-                    placeholder="例）ツキヒ ハナコ"
-                    maxlength="100"
-                    pattern="^[ァ-ヶー・ 　]+$"
-                    required
-                  >
-                  <p class="field-hint">全角カタカナで入力してください</p>
-                  <p class="field-error" data-error-for="fullNameKana"></p>
-                </div>
-
-                <div class="field">
-                  <label for="birthdate">
-                    生年月日
-                    <span class="required">必須</span>
-                  </label>
-                  <input
-                    id="birthdate"
-                    name="birthdate"
-                    type="date"
-                    autocomplete="bday"
-                    required
-                  >
-                  <p class="field-error" data-error-for="birthdate"></p>
-                </div>
-
-                <div class="field">
-                  <label for="tel">
-                    電話番号
-                    <span class="required">必須</span>
-                  </label>
-                  <input
-                    id="tel"
-                    name="tel"
-                    type="tel"
-                    autocomplete="tel"
-                    inputmode="tel"
-                    placeholder="例）09012345678"
-                    pattern="^[0-9-]{10,13}$"
-                    required
-                  >
-                  <p class="field-error" data-error-for="tel"></p>
-                </div>
-
-                <div class="field full-width">
-                  <label for="address">
-                    現住所
-                    <span class="required">必須</span>
-                  </label>
-                  <input
-                    id="address"
-                    name="address"
-                    type="text"
-                    autocomplete="address-line1"
-                    placeholder="例）東京都品川区荏原1-2-3 月日マンション101"
-                    maxlength="256"
-                    required
-                  >
-                  <p class="field-hint">本人確認書類に記載の住所を省略せず入力してください</p>
-                  <p class="field-error" data-error-for="address"></p>
-                </div>
-
-                <div class="field full-width">
-                  <label for="email">
-                    メールアドレス
-                    <span class="required">必須</span>
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    placeholder="例）hanako@example.jp"
-                    maxlength="100"
-                    required
-                  >
-                  <p class="field-error" data-error-for="email"></p>
-                </div>
-              </div>
-            </fieldset>
-
-            <div class="button-row button-row-end">
-              <button class="button button-primary" type="submit">
-                重要事項を確認する
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="m7 4 6 6-6 6" />
-                </svg>
-              </button>
-            </div>
-          </form>
-        </section>
-
-        <section class="step-panel" data-step-panel="2" aria-labelledby="step2-title" hidden>
-          <div class="panel-heading">
-            <p class="panel-kicker">STEP 2</p>
-            <h2 id="step2-title">重要事項のご確認</h2>
-            <p>内容を最後までお読みいただき、同意のうえ次へお進みください。</p>
-          </div>
-
-          <div class="draft-label">
-            <strong>試作用の文面です</strong>
-            本番公開前に、対象サービスの重要事項説明書へ差し替え、法務確認が必要です。
-          </div>
-
-          <article class="terms" id="terms-box" tabindex="0" aria-labelledby="terms-title">
-            <header>
-              <span>重要事項説明書（試作）</span>
-              <h3 id="terms-title">オンライン本人確認を伴うお手続きについて</h3>
-              <p>株式会社つきひ</p>
-            </header>
-
-            <section>
-              <h4>1. この説明書について</h4>
-              <p>
-                この文面は画面構成と同意フローを確認するための仮文です。実際の契約条件、料金、
-                キャンセル条件、役務の内容を定めるものではありません。本番環境では、お申込み対象の
-                サービスに対応した正式な重要事項説明書を掲載します。
-              </p>
-            </section>
-
-            <section>
-              <h4>2. オンライン本人確認の実施</h4>
-              <p>
-                お申込み手続きの安全性を確保するため、本人確認書類およびご本人の容貌をスマートフォン等で
-                撮影していただく場合があります。本人確認処理には、株式会社ショーケースが提供する
-                「ProTech ID Checker」の利用を予定しています。
-              </p>
-            </section>
-
-            <section>
-              <h4>3. 取り扱う情報</h4>
-              <p>
-                氏名、住所、生年月日、連絡先、本人確認書類の画像・ICチップから読み取った情報、
-                顔画像その他本人確認に必要な情報を取り扱う場合があります。取得項目、保存期間、
-                委託先での取扱いは、本番公開前に確定した内容を明示します。
-              </p>
-            </section>
-
-            <section>
-              <h4>4. 利用目的</h4>
-              <ul>
-                <li>ご本人さまからのお申込みであることの確認</li>
-                <li>契約およびサービス提供に必要な審査・連絡</li>
-                <li>不正利用の防止および安全なサービス運営</li>
-                <li>法令等に基づく本人確認および記録の保存</li>
-              </ul>
-            </section>
-
-            <section>
-              <h4>5. 外部サービスへの移動</h4>
-              <p>
-                「本人確認へ進む」を選択すると、株式会社ショーケースの本人確認画面が同じページ内に
-                表示されるか、同社が管理する安全な画面へ移動します。画面の案内に従って撮影・送信を
-                行ってください。途中で画面を閉じると、最初からやり直しとなる場合があります。
-              </p>
-            </section>
-
-            <section>
-              <h4>6. 推奨環境</h4>
-              <p>
-                カメラ付きスマートフォンと安定した通信環境をご用意ください。カメラへのアクセス許可が
-                必要です。対応OS・ブラウザは、本人確認サービス提供者の最新の推奨環境をご確認ください。
-              </p>
-            </section>
-
-            <section>
-              <h4>7. 個人情報の取扱い</h4>
-              <p>
-                株式会社つきひの個人情報保護方針と、本手続き用に別途提示する個人情報の取扱い事項を
-                ご確認ください。現在公開中の個人情報保護方針は、下記リンクから確認できます。
-              </p>
-              <p>
-                <a
-                  href="https://tsukihi-c.jp/_p/acre/28562/documents/%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E4%BF%9D%E8%AD%B7%E6%96%B9%E9%87%9D20250602.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  株式会社つきひ 個人情報保護方針（PDF）
-                </a>
-              </p>
-            </section>
-
-            <section>
-              <h4>8. お問い合わせ</h4>
-              <p>
-                株式会社つきひ　個人情報問合せ窓口<br>
-                〒142-0063 東京都品川区荏原6-11-5<br>
-                電話：03-4400-3108 / メール：info@tsukihi-c.jp
-              </p>
-            </section>
-
-            <p class="terms-end">以上</p>
-          </article>
-
-          <p class="scroll-guide" id="scroll-guide">
-            <span aria-hidden="true">↓</span>
-            最後までスクロールすると同意できます
-          </p>
-
-          <label class="agreement">
-            <input id="agreement" type="checkbox" disabled>
-            <span class="custom-checkbox" aria-hidden="true"></span>
-            <span>
-              重要事項説明書と個人情報の取扱いを確認し、内容に同意します
-              <small>書面を保存・印刷する場合は、正式版PDFへの導線を本番時に設置します。</small>
-            </span>
-          </label>
-
-          <div class="button-row">
-            <button class="button button-secondary" type="button" data-back-to="1">
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="m13 4-6 6 6 6" />
-              </svg>
-              入力内容へ戻る
-            </button>
-            <button class="button button-primary" id="go-to-ekyc" type="button" disabled>
-              本人確認へ進む
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="m7 4 6 6-6 6" />
-              </svg>
-            </button>
-          </div>
-        </section>
-
-        <section class="step-panel" data-step-panel="3" aria-labelledby="step3-title" hidden>
-          <div class="panel-heading">
-            <p class="panel-kicker">STEP 3</p>
-            <h2 id="step3-title">オンライン本人確認</h2>
-            <p>画面の案内に従って本人確認を進めてください。</p>
-          </div>
-
-          <div id="ekyc-status" class="ekyc-status" aria-live="polite"></div>
-
-          <div id="ekyc" class="ekyc-mount">
-            <p></p>
-
-            <div class="mock-ekyc" id="mock-ekyc">
-              <div class="mock-vendor-bar">
-                <span>本人確認サービス</span>
-                <span class="demo-pill">DEMO</span>
-              </div>
-              <div class="mock-content">
-                <div class="phone-illustration" aria-hidden="true">
-                  <svg viewBox="0 0 120 140">
-                    <rect x="28" y="8" width="64" height="124" rx="12" />
-                    <rect x="35" y="23" width="50" height="89" rx="4" />
-                    <path d="M49 17h22" />
-                    <circle cx="60" cy="121" r="4" />
-                    <path class="scan-line" d="M43 52h34M43 82h34" />
-                    <path class="id-card" d="M43 58h34v19H43z" />
-                    <circle class="id-card" cx="51" cy="67.5" r="4" />
-                  </svg>
-                </div>
-                <p class="mock-kicker">ProTech ID Checker 接続イメージ</p>
-                <h3>本人確認書類をご用意ください</h3>
-                <p>
-                  本番ではこの領域にショーケース社の本人確認画面が表示されます。
-                  この試作ではカメラを起動せず、撮影データも送信しません。
-                </p>
-                <ul class="document-list">
-                  <li>マイナンバーカード</li>
-                  <li>運転免許証</li>
-                  <li>在留カードなど</li>
-                </ul>
-                <button class="button button-primary" id="simulate-complete" type="button">
-                  デモ本人確認を開始
-                  <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <path d="m7 4 6 6-6 6" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <form id="ekyc-payload" class="visually-hidden" aria-hidden="true">
-            <button type="submit" tabindex="-1" hidden>送信</button>
-          </form>
-
-          <div class="button-row button-row-start">
-            <button class="button button-link" type="button" data-back-to="2">
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="m13 4-6 6 6 6" />
-              </svg>
-              重要事項へ戻る
-            </button>
-          </div>
-        </section>
-
-        <section class="step-panel completion-panel" data-step-panel="4" aria-labelledby="complete-title" hidden>
-          <div class="completion-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64">
-              <circle cx="32" cy="32" r="28" />
-              <path d="m19 32 9 9 18-20" />
-            </svg>
-          </div>
-          <p class="panel-kicker">DEMO COMPLETE</p>
-          <h2 id="complete-title">本人確認の受付が完了しました</h2>
+          <h2>
+            本人確認だけは、<br>
+            確かな仕組みで。
+          </h2>
           <p>
-            お手続きいただきありがとうございます。<br>
-            本番では受付番号、審査結果のご案内方法、次のお手続きをここに表示します。
+            SIM発行に必要な本人確認は、株式会社ショーケースの
+            ProTech ID Checkerを利用する構成です。つきひのサイト内で重要事項を確認した後、
+            安全な本人確認画面へ引き継ぎます。
           </p>
-          <dl class="receipt">
-            <div>
-              <dt>受付番号</dt>
-              <dd id="receipt-number">DEMO-000000</dd>
-            </div>
-            <div>
-              <dt>受付日時</dt>
-              <dd id="receipt-date">—</dd>
-            </div>
-            <div>
-              <dt>受付状況</dt>
-              <dd><span class="status-chip">本人確認審査中（デモ）</span></dd>
-            </div>
-          </dl>
-          <div class="button-row button-row-center">
-            <button class="button button-secondary" id="restart-demo" type="button">
-              試作を最初から確認する
-            </button>
-            <a class="button button-primary" href="https://tsukihi-c.jp/">
-              公式サイトへ戻る
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="m7 4 6 6-6 6" />
-              </svg>
-            </a>
+          <div class="security-notes">
+            <span>SSL暗号化通信</span>
+            <span>カメラ撮影認証</span>
+            <span>IC認証対応予定</span>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <p class="final-kicker reveal">READY WHEN YOU ARE.</p>
+        <h2 class="reveal">
+          SIMを、<br>
+          新しい日常へ。
+        </h2>
+        <button class="final-apply reveal" type="button" data-open-application>
+          <span>発行手続きを始める</span>
+          <span class="final-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="final-note reveal">所要時間の目安 約5分 / デモ版では情報は送信されません</p>
+      </section>
     </main>
 
-    <footer class="site-footer">
-      <div>
-        <p>
-          <strong>株式会社つきひ</strong><br>
-          〒142-0063 東京都品川区荏原6-11-5
-        </p>
-        <nav aria-label="フッターナビゲーション">
-          <a href="https://tsukihi-c.jp/access">会社概要</a>
-          <a
-            href="https://tsukihi-c.jp/_p/acre/28562/documents/%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E4%BF%9D%E8%AD%B7%E6%96%B9%E9%87%9D20250602.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            個人情報保護方針
-          </a>
-          <a href="https://tsukihi-c.jp/contact">お問い合わせ</a>
-        </nav>
+    <footer class="site-footer" id="company">
+      <div class="footer-brand">
+        <span class="brand-word">TSUKIHI</span>
+        <p>株式会社つきひ</p>
       </div>
-      <small>© 株式会社つきひ</small>
+      <div class="footer-message">
+        <p>EVERYDAY,<br>CONNECTED.</p>
+      </div>
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="#service">サービス</a>
+        <a href="#flow">発行までの流れ</a>
+        <a href="#security">本人確認</a>
+        <button type="button" data-open-application>SIMを申し込む</button>
+      </nav>
+      <div class="footer-bottom">
+        <span>© 2026 TSUKIHI Inc.</span>
+        <span>DESIGN PROTOTYPE / eKYC DEMO</span>
+      </div>
     </footer>
+
+    <dialog class="application-dialog" id="application-dialog" aria-labelledby="application-title">
+      <div class="application-shell">
+        <header class="application-header" aria-label="申込み画面ヘッダー">
+          <div class="application-brand">
+            <span class="brand-symbol" aria-hidden="true"><span></span></span>
+            <span>
+              <strong>TSUKIHI SIM</strong>
+              <small>ONLINE APPLICATION</small>
+            </span>
+          </div>
+          <ol class="application-progress">
+            <li class="is-active" data-progress-step="1" aria-current="step">
+              <span>1</span>
+              <em>お申込み情報</em>
+            </li>
+            <li data-progress-step="2">
+              <span>2</span>
+              <em>重要事項</em>
+            </li>
+            <li data-progress-step="3">
+              <span>3</span>
+              <em>本人確認</em>
+            </li>
+          </ol>
+          <button class="dialog-close" type="button" data-close-application aria-label="申込み画面を閉じる">
+            <span></span>
+            <span></span>
+          </button>
+        </header>
+
+        <div class="application-body">
+          <section class="application-panel is-active" data-step-panel="1" aria-labelledby="application-title">
+            <div class="application-intro">
+              <p class="application-step">STEP 1 / APPLICATION</p>
+              <h2 id="application-title">SIM発行のお申込み</h2>
+              <p>本人確認書類と同じ情報をご入力ください。</p>
+            </div>
+
+            <div class="demo-notice">
+              <span>DEMO</span>
+              この試作画面では、入力内容を保存・送信しません。実在する個人情報は入力しないでください。
+            </div>
+
+            <form id="application-form" novalidate>
+              <fieldset class="form-section">
+                <legend>ご契約区分</legend>
+                <div class="choice-grid">
+                  <label class="choice-card">
+                    <input type="radio" name="applicantType" value="individual" checked>
+                    <span>
+                      <strong>個人</strong>
+                      <small>ご本人名義でのお申込み</small>
+                    </span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="applicantType" value="corporate">
+                    <span>
+                      <strong>法人</strong>
+                      <small>会社名義でのお申込み</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section corporate-fields" id="corporate-fields" hidden>
+                <legend>法人情報</legend>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="organizationName">法人名 <span>必須</span></label>
+                    <input
+                      id="organizationName"
+                      name="organizationName"
+                      type="text"
+                      autocomplete="organization"
+                      placeholder="例）株式会社つきひ"
+                      maxlength="100"
+                    >
+                    <p class="field-error" data-error-for="organizationName"></p>
+                  </div>
+                  <div class="field">
+                    <label for="organizationNameKana">法人名（カナ） <span>必須</span></label>
+                    <input
+                      id="organizationNameKana"
+                      name="organizationNameKana"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="例）カブシキガイシャツキヒ"
+                      maxlength="100"
+                      pattern="^[ァ-ヶー・ 　]+$"
+                    >
+                    <p class="field-error" data-error-for="organizationNameKana"></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend>ご契約者さま情報</legend>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="fullName">お名前 <span>必須</span></label>
+                    <input
+                      id="fullName"
+                      name="fullName"
+                      type="text"
+                      autocomplete="name"
+                      placeholder="例）月日 花子"
+                      maxlength="100"
+                      required
+                    >
+                    <p class="field-hint">姓と名の間にスペースを入れてください</p>
+                    <p class="field-error" data-error-for="fullName"></p>
+                  </div>
+                  <div class="field">
+                    <label for="fullNameKana">フリガナ <span>必須</span></label>
+                    <input
+                      id="fullNameKana"
+                      name="fullNameKana"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="例）ツキヒ ハナコ"
+                      maxlength="100"
+                      pattern="^[ァ-ヶー・ 　]+$"
+                      required
+                    >
+                    <p class="field-hint">全角カタカナで入力してください</p>
+                    <p class="field-error" data-error-for="fullNameKana"></p>
+                  </div>
+                  <div class="field">
+                    <label for="birthdate">生年月日 <span>必須</span></label>
+                    <input id="birthdate" name="birthdate" type="date" autocomplete="bday" required>
+                    <p class="field-error" data-error-for="birthdate"></p>
+                  </div>
+                  <div class="field">
+                    <label for="tel">電話番号 <span>必須</span></label>
+                    <input
+                      id="tel"
+                      name="tel"
+                      type="tel"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      placeholder="例）09012345678"
+                      pattern="^(?:[0-9]|-){10,13}$"
+                      required
+                    >
+                    <p class="field-error" data-error-for="tel"></p>
+                  </div>
+                  <div class="field field-wide">
+                    <label for="address">現住所 <span>必須</span></label>
+                    <input
+                      id="address"
+                      name="address"
+                      type="text"
+                      autocomplete="address-line1"
+                      placeholder="例）東京都品川区月日1-2-3"
+                      maxlength="256"
+                      required
+                    >
+                    <p class="field-hint">本人確認書類に記載の住所を省略せず入力してください</p>
+                    <p class="field-error" data-error-for="address"></p>
+                  </div>
+                  <div class="field field-wide">
+                    <label for="email">メールアドレス <span>必須</span></label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      placeholder="例）hanako@example.jp"
+                      maxlength="100"
+                      required
+                    >
+                    <p class="field-error" data-error-for="email"></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend>発行内容</legend>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="simCount">希望回線数 <span>必須</span></label>
+                    <div class="number-field">
+                      <button type="button" data-count-action="minus" aria-label="回線数を1減らす">−</button>
+                      <input id="simCount" name="simCount" type="number" min="1" max="100" value="1" required>
+                      <button type="button" data-count-action="plus" aria-label="回線数を1増やす">＋</button>
+                    </div>
+                    <p class="field-error" data-error-for="simCount"></p>
+                  </div>
+                  <div class="field">
+                    <label for="paymentMethod">お支払い方法 <span>必須</span></label>
+                    <div class="select-field">
+                      <select id="paymentMethod" name="paymentMethod" required>
+                        <option value="">選択してください</option>
+                        <option value="クレジットカード">クレジットカード</option>
+                        <option value="口座振替">口座振替</option>
+                        <option value="請求書払い">請求書払い（法人）</option>
+                      </select>
+                    </div>
+                    <p class="field-error" data-error-for="paymentMethod"></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="form-actions form-actions-end">
+                <button class="application-next" type="submit">
+                  <span>重要事項を確認する</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="application-panel" data-step-panel="2" aria-labelledby="terms-panel-title" hidden>
+            <div class="application-intro">
+              <p class="application-step">STEP 2 / AGREEMENT</p>
+              <h2 id="terms-panel-title">重要事項のご確認</h2>
+              <p>
+                <strong id="summary-name">お客さま</strong>の
+                <strong id="summary-count">1回線</strong>のお申込み内容です。
+              </p>
+            </div>
+
+            <div class="draft-notice">
+              <strong>試作用文面</strong>
+              本番公開前に、正式なSIMサービスの重要事項説明書へ差し替える必要があります。
+            </div>
+
+            <article class="terms-box" id="terms-box" tabindex="0" aria-labelledby="terms-title">
+              <header>
+                <p>TSUKIHI SIM</p>
+                <h3 id="terms-title">重要事項説明書（試作）</h3>
+                <span>株式会社つきひ</span>
+              </header>
+
+              <section>
+                <h4>1. 本書面について</h4>
+                <p>
+                  本書面は、画面構成および同意フローを確認するための試作です。
+                  実際のサービス内容、料金、通信条件、解約条件等を定めるものではありません。
+                  本番環境では、提供するSIMサービスの正式な重要事項説明書を掲載します。
+                </p>
+              </section>
+
+              <section>
+                <h4>2. サービスのお申込み</h4>
+                <p>
+                  お客さまは、本画面に入力した契約者情報、連絡先、希望回線数その他の情報が
+                  正確であることを確認のうえ、SIM発行を申し込みます。お申込み後、
+                  当社所定の審査および本人確認が完了した場合に発行手続きを進めます。
+                </p>
+              </section>
+
+              <section>
+                <h4>3. オンライン本人確認</h4>
+                <p>
+                  安全なSIM発行のため、本人確認書類およびご本人の容貌をスマートフォン等で
+                  撮影していただく場合があります。本人確認処理には、株式会社ショーケースが提供する
+                  ProTech ID Checkerの利用を予定しています。
+                </p>
+              </section>
+
+              <section>
+                <h4>4. 取り扱う情報</h4>
+                <p>
+                  氏名、住所、生年月日、連絡先、本人確認書類の画像またはICチップから読み取った情報、
+                  顔画像、申込内容その他本人確認とSIM発行に必要な情報を取り扱う場合があります。
+                  取得項目、利用目的、保存期間、委託先での取扱いは正式文書で明示します。
+                </p>
+              </section>
+
+              <section>
+                <h4>5. 本人確認画面への移動</h4>
+                <p>
+                  「本人確認へ進む」を選択すると、株式会社ショーケースが提供する本人確認画面が
+                  本ページ内に表示されるか、同社の安全な画面へ移動します。
+                  途中で画面を閉じた場合は、最初からやり直しになることがあります。
+                </p>
+              </section>
+
+              <section>
+                <h4>6. 推奨環境</h4>
+                <p>
+                  カメラ付きスマートフォンと安定した通信環境をご用意ください。
+                  カメラへのアクセス許可が必要です。対応OSおよびブラウザは、
+                  本人確認サービス提供者が定める最新の推奨環境をご確認ください。
+                </p>
+              </section>
+
+              <section>
+                <h4>7. お問い合わせ</h4>
+                <p>
+                  株式会社つきひ<br>
+                  SIMサービスお客さま窓口（本番公開時に正式な連絡先を掲載）
+                </p>
+              </section>
+
+              <p class="terms-end">以上</p>
+            </article>
+
+            <p class="scroll-instruction" id="scroll-guide">
+              <span aria-hidden="true">↓</span>
+              最後までスクロールしてご確認ください
+            </p>
+
+            <label class="agreement-check">
+              <input id="agreement" type="checkbox" disabled>
+              <span class="check-box" aria-hidden="true"></span>
+              <span>
+                重要事項説明書と個人情報の取扱いを確認し、内容に同意します
+                <small>チェック後、オンライン本人確認へ進めます。</small>
+              </span>
+            </label>
+
+            <div class="form-actions">
+              <button class="application-back" type="button" data-back-to="1">
+                <span aria-hidden="true">←</span>
+                入力内容へ戻る
+              </button>
+              <button class="application-next" id="go-to-ekyc" type="button" disabled>
+                <span>本人確認へ進む</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="application-panel" data-step-panel="3" aria-labelledby="ekyc-title" hidden>
+            <div class="application-intro application-intro-centered">
+              <p class="application-step">STEP 3 / IDENTITY</p>
+              <h2 id="ekyc-title">オンライン本人確認</h2>
+              <p>画面の案内に従って、本人確認を完了してください。</p>
+            </div>
+
+            <div id="ekyc-status" class="ekyc-status" aria-live="polite"></div>
+
+            <div id="ekyc" class="ekyc-container">
+              <p></p>
+              <div class="mock-ekyc" id="mock-ekyc">
+                <div class="mock-head">
+                  <span>IDENTITY VERIFICATION</span>
+                  <span>DEMO MODE</span>
+                </div>
+                <div class="mock-body">
+                  <div class="id-scan" aria-hidden="true">
+                    <span class="id-corner id-corner-a"></span>
+                    <span class="id-corner id-corner-b"></span>
+                    <span class="id-corner id-corner-c"></span>
+                    <span class="id-corner id-corner-d"></span>
+                    <span class="id-face"></span>
+                    <span class="id-text id-text-a"></span>
+                    <span class="id-text id-text-b"></span>
+                    <span class="id-text id-text-c"></span>
+                    <span class="scan-beam"></span>
+                  </div>
+                  <p class="mock-label">ProTech ID Checker 接続イメージ</p>
+                  <h3>本人確認書類をご用意ください</h3>
+                  <p>
+                    本番ではこの領域にショーケース社の本人確認画面が表示されます。
+                    デモ版ではカメラを起動せず、撮影データも送信しません。
+                  </p>
+                  <div class="accepted-documents">
+                    <span>マイナンバーカード</span>
+                    <span>運転免許証</span>
+                    <span>在留カードなど</span>
+                  </div>
+                  <button class="mock-start" id="simulate-complete" type="button">
+                    デモ本人確認を開始
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <form id="ekyc-payload" class="visually-hidden" aria-hidden="true">
+              <button type="submit" tabindex="-1" hidden>送信</button>
+            </form>
+
+            <div class="form-actions form-actions-start">
+              <button class="application-back" type="button" data-back-to="2">
+                <span aria-hidden="true">←</span>
+                重要事項へ戻る
+              </button>
+            </div>
+          </section>
+
+          <section class="application-panel completion-panel" data-step-panel="4" aria-labelledby="complete-title" hidden>
+            <div class="complete-signal" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <i>✓</i>
+            </div>
+            <p class="application-step">APPLICATION COMPLETE</p>
+            <h2 id="complete-title">SIM発行のお申込みを<br>受け付けました</h2>
+            <p>
+              お手続きありがとうございます。<br>
+              本番では審査結果と今後のご案内を、ご登録の連絡先へお送りします。
+            </p>
+            <dl class="receipt">
+              <div>
+                <dt>受付番号</dt>
+                <dd id="receipt-number">DEMO-000000</dd>
+              </div>
+              <div>
+                <dt>受付日時</dt>
+                <dd id="receipt-date">—</dd>
+              </div>
+              <div>
+                <dt>ステータス</dt>
+                <dd><span>審査受付（デモ）</span></dd>
+              </div>
+            </dl>
+            <div class="complete-actions">
+              <button class="application-next" id="restart-demo" type="button">
+                もう一度デモを確認する
+              </button>
+              <button class="application-back" type="button" data-close-application>
+                TOPへ戻る
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="prototype-flag" role="status">
+      <span>PROTOTYPE</span>
+      実際の申込み・本人確認は行われません
+    </div>
   </body>
 </html>
