@@ -17,7 +17,6 @@
   const dialog = document.querySelector("#application-dialog");
   const dialogBody = dialog.querySelector(".application-body");
   const form = document.querySelector("#application-form");
-  const corporateFields = document.querySelector("#corporate-fields");
   const simCount = document.querySelector("#simCount");
   const agreement = document.querySelector("#agreement");
   const goToEkycButton = document.querySelector("#go-to-ekyc");
@@ -33,8 +32,6 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const fieldMessages = {
-    organizationName: "法人名を入力してください",
-    organizationNameKana: "法人名を全角カタカナで入力してください",
     fullName: "お名前を入力してください",
     fullNameKana: "フリガナを全角カタカナで入力してください",
     birthdate: "生年月日を入力してください",
@@ -106,16 +103,6 @@
     }
   }
 
-  function updateCorporateFields() {
-    const isCorporate = form.elements.applicantType.value === "corporate";
-    corporateFields.hidden = !isCorporate;
-    ["organizationName", "organizationNameKana"].forEach((name) => {
-      const input = form.elements[name];
-      input.required = isCorporate;
-      if (!isCorporate) setFieldError(input);
-    });
-  }
-
   function setMaxBirthdate() {
     const today = new Date();
     const maximum = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
@@ -129,9 +116,7 @@
   function normalizeValue(input) {
     const value = input.value.trim();
     if (
-      ["organizationName", "organizationNameKana", "fullName", "fullNameKana", "address"].includes(
-        input.name,
-      )
+      ["fullName", "fullNameKana", "address"].includes(input.name)
     ) {
       return value.replace(/\u3000/g, " ").replace(/\s+/g, " ");
     }
@@ -371,7 +356,6 @@
       const pic = await waitForPic(config.loadTimeoutMs);
       pic.updateRedirectUrlParams({
         applicantType: applicationData.applicantType || "",
-        organizationName: applicationData.organizationName || "",
         email: applicationData.email || "",
         tel: applicationData.tel || "",
         simCount: applicationData.simCount || "",
@@ -432,7 +416,6 @@
     setEkycStatus("");
     mockEkyc.hidden = false;
     form.querySelectorAll("input, select").forEach((input) => setFieldError(input));
-    updateCorporateFields();
     showStep(1);
   }
 
@@ -456,10 +439,6 @@
     if (event.target === dialog) closeApplication();
   });
 
-  form.elements.applicantType.forEach((radio) => {
-    radio.addEventListener("change", updateCorporateFields);
-  });
-
   document.querySelectorAll("[data-count-action]").forEach((button) => {
     button.addEventListener("click", () => {
       const adjustment = button.dataset.countAction === "plus" ? 1 : -1;
@@ -473,10 +452,7 @@
     if (!validateForm()) return;
 
     applicationData = readApplicationData();
-    document.querySelector("#summary-name").textContent =
-      applicationData.applicantType === "corporate"
-        ? applicationData.organizationName
-        : applicationData.fullName;
+    document.querySelector("#summary-name").textContent = applicationData.fullName;
     document.querySelector("#summary-count").textContent = `${applicationData.simCount}回線`;
     showStep(2);
     window.setTimeout(unlockAgreementIfRead, 0);
@@ -520,7 +496,6 @@
   window.addEventListener("resize", requestPageMotion, { passive: true });
 
   setMaxBirthdate();
-  updateCorporateFields();
   showStep(1, { focus: false });
   setupRevealMotion();
   updatePageMotion();

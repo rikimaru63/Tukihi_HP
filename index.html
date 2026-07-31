@@ -409,56 +409,7 @@
             </div>
 
             <form id="application-form" novalidate>
-              <fieldset class="form-section">
-                <legend>ご契約区分</legend>
-                <div class="choice-grid">
-                  <label class="choice-card">
-                    <input type="radio" name="applicantType" value="individual" checked>
-                    <span>
-                      <strong>個人</strong>
-                      <small>ご本人名義でのお申込み</small>
-                    </span>
-                  </label>
-                  <label class="choice-card">
-                    <input type="radio" name="applicantType" value="corporate">
-                    <span>
-                      <strong>法人</strong>
-                      <small>会社名義でのお申込み</small>
-                    </span>
-                  </label>
-                </div>
-              </fieldset>
-
-              <fieldset class="form-section corporate-fields" id="corporate-fields" hidden>
-                <legend>法人情報</legend>
-                <div class="form-grid">
-                  <div class="field">
-                    <label for="organizationName">法人名 <span>必須</span></label>
-                    <input
-                      id="organizationName"
-                      name="organizationName"
-                      type="text"
-                      autocomplete="organization"
-                      placeholder="例）株式会社ショーケース"
-                      maxlength="100"
-                    >
-                    <p class="field-error" data-error-for="organizationName"></p>
-                  </div>
-                  <div class="field">
-                    <label for="organizationNameKana">法人名（カナ） <span>必須</span></label>
-                    <input
-                      id="organizationNameKana"
-                      name="organizationNameKana"
-                      type="text"
-                      autocomplete="off"
-                      placeholder="例）カブシキガイシャツキヒ"
-                      maxlength="100"
-                      pattern="^[ァ-ヶー・ 　]+$"
-                    >
-                    <p class="field-error" data-error-for="organizationNameKana"></p>
-                  </div>
-                </div>
-              </fieldset>
+              <input type="hidden" name="applicantType" value="individual">
 
               <fieldset class="form-section">
                 <legend>ご契約者さま情報</legend>
@@ -560,7 +511,6 @@
                         <option value="">選択してください</option>
                         <option value="クレジットカード">クレジットカード</option>
                         <option value="口座振替">口座振替</option>
-                        <option value="請求書払い">請求書払い（法人）</option>
                       </select>
                     </div>
                     <p class="field-error" data-error-for="paymentMethod"></p>

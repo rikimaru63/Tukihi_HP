@@ -1713,80 +1713,6 @@ body.is-ready .page-loader {
   letter-spacing: -0.03em;
 }
 
-.choice-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.choice-card {
-  position: relative;
-  cursor: pointer;
-}
-
-.choice-card input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.choice-card > span {
-  min-height: 94px;
-  padding: 23px 25px;
-  border: 1px solid #ccd5d0;
-  background: rgba(255, 255, 255, 0.46);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.choice-card > span::after {
-  position: absolute;
-  top: 50%;
-  right: 24px;
-  width: 17px;
-  height: 17px;
-  border: 1px solid #aeb9b3;
-  border-radius: 50%;
-  content: "";
-  transform: translateY(-50%);
-}
-
-.choice-card input:checked + span {
-  border-color: var(--night);
-  background: var(--white);
-  box-shadow: inset 3px 0 var(--signal);
-}
-
-.choice-card input:checked + span::after {
-  border: 5px solid var(--night);
-}
-
-.choice-card input:focus-visible + span {
-  outline: 3px solid rgba(98, 168, 255, 0.35);
-  outline-offset: 2px;
-}
-
-.choice-card strong,
-.choice-card small {
-  display: block;
-}
-
-.choice-card strong {
-  font-size: 14px;
-}
-
-.choice-card small {
-  margin-top: 4px;
-  color: #78847e;
-  font-size: 9px;
-}
-
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2880,8 +2806,7 @@ select:focus-visible,
     margin-bottom: 38px;
   }
 
-  .form-grid,
-  .choice-grid {
+  .form-grid {
     grid-template-columns: 1fr;
   }
 
