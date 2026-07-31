@@ -17,7 +17,6 @@
   const dialog = document.querySelector("#application-dialog");
   const dialogBody = dialog.querySelector(".application-body");
   const form = document.querySelector("#application-form");
-  const simCount = document.querySelector("#simCount");
   const agreement = document.querySelector("#agreement");
   const goToEkycButton = document.querySelector("#go-to-ekyc");
   const termsBox = document.querySelector("#terms-box");
@@ -36,9 +35,13 @@
     fullNameKana: "フリガナを全角カタカナで入力してください",
     birthdate: "生年月日を入力してください",
     tel: "電話番号を10〜11桁の数字で入力してください",
-    address: "現住所を入力してください",
+    postalCode: "郵便番号を7桁の数字で入力してください",
+    prefecture: "都道府県を選択してください",
+    city: "市区町村を入力してください",
+    streetAddress: "番地を入力してください",
     email: "正しいメールアドレスを入力してください",
-    simCount: "希望回線数を1〜100の範囲で入力してください",
+    contractRoute: "電話番号の利用方法を選択してください",
+    simType: "SIM種別を選択してください",
     paymentMethod: "お支払い方法を選択してください",
   };
 
@@ -46,16 +49,27 @@
   let vendorStarted = false;
   let scrollFrame = 0;
   let closeTimer = 0;
+  let currentStep = 1;
+  let formDirty = false;
+  let menuReturnFocus = null;
+  let heroOffset = 0;
+  let heroDistance = 1;
 
   function clamp(value, minimum, maximum) {
     return Math.min(Math.max(value, minimum), maximum);
   }
 
+  function updateHeroMetrics() {
+    heroOffset = hero.offsetTop;
+    heroDistance = Math.max(hero.offsetHeight - window.innerHeight, 1);
+  }
+
   function updatePageMotion() {
     scrollFrame = 0;
     const scrollY = window.scrollY;
-    const distance = Math.max(hero.offsetHeight - window.innerHeight, 1);
-    const progress = clamp((scrollY - hero.offsetTop) / distance, 0, 1);
+    const progress = reducedMotion.matches
+      ? 0
+      : clamp((scrollY - heroOffset) / heroDistance, 0, 1);
 
     root.style.setProperty("--hero-progress", progress.toFixed(4));
     siteHeader.classList.toggle("is-compact", scrollY > 32);
@@ -87,41 +101,48 @@
     revealTargets.forEach((target) => observer.observe(target));
   }
 
-  function closeMobileMenu() {
+  function closeMobileMenu({ restoreFocus = true } = {}) {
     mobileMenu.hidden = true;
     menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "メニューを開く");
     body.classList.remove("menu-open");
+    if (restoreFocus && menuReturnFocus) menuReturnFocus.focus();
+    menuReturnFocus = null;
   }
 
   function toggleMobileMenu() {
     const shouldOpen = mobileMenu.hidden;
+    if (shouldOpen) menuReturnFocus = document.activeElement;
     mobileMenu.hidden = !shouldOpen;
     menuToggle.setAttribute("aria-expanded", String(shouldOpen));
+    menuToggle.setAttribute("aria-label", shouldOpen ? "メニューを閉じる" : "メニューを開く");
     body.classList.toggle("menu-open", shouldOpen);
     if (shouldOpen) {
       mobileMenu.querySelector("a, button")?.focus();
     }
   }
 
-  function setMaxBirthdate() {
+  function setBirthdateLimit() {
     const today = new Date();
-    const maximum = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
     form.elements.birthdate.max = [
-      maximum.getFullYear(),
-      String(maximum.getMonth() + 1).padStart(2, "0"),
-      String(maximum.getDate()).padStart(2, "0"),
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0"),
     ].join("-");
   }
 
   function normalizeValue(input) {
     const value = input.value.trim();
     if (
-      ["fullName", "fullNameKana", "address"].includes(input.name)
+      ["fullName", "fullNameKana", "city", "streetAddress", "building"].includes(input.name)
     ) {
       return value.replace(/\u3000/g, " ").replace(/\s+/g, " ");
     }
     if (input.name === "tel") {
-      return value.replace(/[‐‑‒–—―ー−\s]/g, "-");
+      return value.replace(/[^0-9]/g, "");
+    }
+    if (input.name === "postalCode") {
+      return value.replace(/[^0-9]/g, "");
     }
     return value;
   }
@@ -129,12 +150,23 @@
   function setFieldError(input, message = "") {
     if (!input?.name) return;
     const output = form.querySelector(`[data-error-for="${input.name}"]`);
+    const hint = input.closest(".field")?.querySelector(".field-hint");
     input.setAttribute("aria-invalid", message ? "true" : "false");
-    if (!output) return;
+    const descriptions = [];
+
+    if (hint) {
+      if (!hint.id) hint.id = `hint-${input.name}`;
+      descriptions.push(hint.id);
+    }
+    if (!output) {
+      if (descriptions.length) input.setAttribute("aria-describedby", descriptions.join(" "));
+      return;
+    }
 
     output.textContent = message;
     if (!output.id) output.id = `error-${input.name}`;
-    if (message) input.setAttribute("aria-describedby", output.id);
+    if (message) descriptions.push(output.id);
+    if (descriptions.length) input.setAttribute("aria-describedby", descriptions.join(" "));
     else input.removeAttribute("aria-describedby");
   }
 
@@ -161,10 +193,6 @@
       input.validity.rangeUnderflow
     ) {
       message = fieldMessages[input.name] || "入力内容を確認してください";
-    } else if (input.name === "birthdate" && input.value) {
-      const selected = new Date(`${input.value}T00:00:00`);
-      const maximum = new Date(`${input.max}T00:00:00`);
-      if (selected > maximum) message = "18歳以上の方が対象です";
     }
 
     setFieldError(input, message);
@@ -172,7 +200,9 @@
   }
 
   function validateForm() {
-    const fields = [...form.querySelectorAll("input:not([type='radio']), select")];
+    const fields = [
+      ...form.querySelectorAll("input:not([type='radio']):not([type='hidden']), select"),
+    ];
     const invalidFields = fields.filter((input) => !validateField(input));
     if (!invalidFields.length) return true;
 
@@ -204,6 +234,7 @@
   }
 
   function showStep(step, { focus = true } = {}) {
+    currentStep = step;
     panels.forEach((panel) => {
       const isActive = Number(panel.dataset.stepPanel) === step;
       panel.hidden = !isActive;
@@ -216,19 +247,19 @@
       const heading = dialog.querySelector(`[data-step-panel="${step}"] h2`);
       if (heading) {
         heading.tabIndex = -1;
+        if (heading.id) dialog.setAttribute("aria-labelledby", heading.id);
         window.setTimeout(() => heading.focus({ preventScroll: true }), 100);
       }
     }
   }
 
   function openApplication() {
-    closeMobileMenu();
+    closeMobileMenu({ restoreFocus: false });
     window.clearTimeout(closeTimer);
     dialog.classList.remove("is-closing");
     if (!dialog.open) dialog.showModal();
     body.classList.add("dialog-open");
-    showStep(1, { focus: false });
-    window.setTimeout(() => dialog.querySelector("#application-title")?.focus(), 100);
+    showStep(1);
   }
 
   function finishClosingDialog() {
@@ -237,8 +268,16 @@
     body.classList.remove("dialog-open");
   }
 
-  function closeApplication() {
+  function closeApplication({ force = false } = {}) {
     if (!dialog.open || dialog.classList.contains("is-closing")) return;
+    if (
+      !force &&
+      formDirty &&
+      currentStep < 4 &&
+      !window.confirm("入力中の内容は保存されません。申込みデモを閉じますか？")
+    ) {
+      return;
+    }
     if (reducedMotion.matches) {
       finishClosingDialog();
       return;
@@ -252,14 +291,16 @@
     const remaining = termsBox.scrollHeight - termsBox.scrollTop - termsBox.clientHeight;
     if (remaining > 20) return;
 
-    agreement.disabled = false;
     scrollGuide.classList.add("is-read");
     scrollGuide.textContent = "✓ 最後までご確認いただきました";
   }
 
   function createPayload(data) {
     ekycPayload.replaceChildren();
-    Object.entries(data).forEach(([name, value]) => {
+    const safeFields = ["applicationRef", "termsVersion", "agreedAt"];
+    safeFields.forEach((name) => {
+      const value = data[name];
+      if (!value) return;
       const input = document.createElement("input");
       input.type = "hidden";
       input.name = name;
@@ -290,7 +331,7 @@
     return new Promise((resolve, reject) => {
       const startedAt = Date.now();
       const timer = window.setInterval(() => {
-        if (window.pic && typeof window.pic.updateRedirectUrlParams === "function") {
+        if (window.pic) {
           window.clearInterval(timer);
           resolve(window.pic);
           return;
@@ -303,16 +344,14 @@
     });
   }
 
-  function setupCompletionEvent(pic) {
+  function setupCompletionEvent() {
     document.addEventListener(
       "completed.pic",
-      (event) => {
-        const detail = event.detail || {};
-        const ocr = Array.isArray(detail.ocr) ? detail.ocr[0] : detail.ocr;
-        pic.updateRedirectUrlParams({
-          id: detail.id || "",
-          type: ocr?.type || "",
-        });
+      () => {
+        setEkycStatus(
+          "本人確認を受け付けました。本番ではサーバー側で結果を検証後、受付完了をご案内します。",
+          "live",
+        );
       },
       { once: true },
     );
@@ -326,7 +365,7 @@
       vendorStarted = false;
       mockEkyc.hidden = false;
       setEkycStatus(
-        "本番タグが未設定です。ekyc-config.js にeKYC提供元から発行されたSHOWCASE用タグを設定してください。",
+        "現在、本人確認サービスへ接続できません。時間をおいて再度お試しいただくか、サポート窓口へお問い合わせください。",
         "error",
       );
       return;
@@ -345,7 +384,7 @@
         vendorStarted = false;
         mockEkyc.hidden = false;
         setEkycStatus(
-          "本人確認サービスを読み込めませんでした。タグ設定と公開URLを確認してください。",
+          "本人確認サービスを読み込めませんでした。通信環境を確認して再度お試しください。",
           "error",
         );
       };
@@ -353,24 +392,23 @@
     }
 
     try {
-      const pic = await waitForPic(config.loadTimeoutMs);
-      pic.updateRedirectUrlParams({
-        applicantType: applicationData.applicantType || "",
-        email: applicationData.email || "",
-        tel: applicationData.tel || "",
-        simCount: applicationData.simCount || "",
-        paymentMethod: applicationData.paymentMethod || "",
-      });
-      setupCompletionEvent(pic);
+      await waitForPic(config.loadTimeoutMs);
+      setupCompletionEvent();
       setEkycStatus("オンライン本人確認サービスに接続しました。", "live");
     } catch (error) {
       vendorStarted = false;
       mockEkyc.hidden = false;
-      setEkycStatus(error.message, "error");
+      setEkycStatus(
+        "本人確認サービスへの接続に時間がかかっています。通信環境を確認して再度お試しください。",
+        "error",
+      );
     }
   }
 
   function startEkyc() {
+    applicationData.termsAgreement = agreement.checked ? "agreed" : "";
+    applicationData.termsVersion = agreement.dataset.termsVersion || "";
+    applicationData.agreedAt = new Date().toISOString();
     createPayload(applicationData);
     showStep(3);
 
@@ -387,17 +425,17 @@
 
   function completeDemo() {
     const now = new Date();
-    const dateParts = [
+    const referenceDate = [
       now.getFullYear(),
       String(now.getMonth() + 1).padStart(2, "0"),
       String(now.getDate()).padStart(2, "0"),
-      String(now.getHours()).padStart(2, "0"),
-      String(now.getMinutes()).padStart(2, "0"),
     ];
     document.querySelector("#receipt-number").textContent =
-      `DEMO-${dateParts.slice(0, 3).join("")}-${Math.floor(1000 + Math.random() * 9000)}`;
-    document.querySelector("#receipt-date").textContent =
-      `${dateParts[0]}年${dateParts[1]}月${dateParts[2]}日 ${dateParts[3]}:${dateParts[4]}`;
+      `DEMO-${referenceDate.join("")}-${Math.floor(1000 + Math.random() * 9000)}`;
+    document.querySelector("#receipt-date").textContent = new Intl.DateTimeFormat("ja-JP", {
+      dateStyle: "long",
+      timeStyle: "short",
+    }).format(now);
     showStep(4);
   }
 
@@ -405,13 +443,13 @@
     form.reset();
     applicationData = {};
     vendorStarted = false;
+    formDirty = false;
     agreement.checked = false;
-    agreement.disabled = true;
     goToEkycButton.disabled = true;
     termsBox.scrollTop = 0;
     scrollGuide.className = "scroll-instruction";
     scrollGuide.innerHTML =
-      '<span aria-hidden="true">↓</span>最後までスクロールしてご確認ください';
+      '<span aria-hidden="true">↓</span>内容をご確認ください。最後まで読むと確認済み表示に変わります';
     ekycPayload.replaceChildren();
     setEkycStatus("");
     mockEkyc.hidden = false;
@@ -424,11 +462,42 @@
   });
 
   document.querySelectorAll("[data-close-application]").forEach((button) => {
-    button.addEventListener("click", closeApplication);
+    button.addEventListener("click", () => closeApplication());
   });
 
   menuToggle.addEventListener("click", toggleMobileMenu);
-  mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMobileMenu));
+  mobileMenu
+    .querySelectorAll("a")
+    .forEach((link) =>
+      link.addEventListener("click", () => closeMobileMenu({ restoreFocus: false })),
+    );
+
+  document.addEventListener("keydown", (event) => {
+    if (mobileMenu.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeMobileMenu();
+      return;
+    }
+    if (event.key !== "Tab") return;
+
+    const focusable = [
+      ...mobileMenu.querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ];
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
@@ -439,21 +508,28 @@
     if (event.target === dialog) closeApplication();
   });
 
-  document.querySelectorAll("[data-count-action]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const adjustment = button.dataset.countAction === "plus" ? 1 : -1;
-      simCount.value = String(clamp((Number(simCount.value) || 1) + adjustment, 1, 100));
-      simCount.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-  });
-
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!validateForm()) return;
 
     applicationData = readApplicationData();
+    applicationData.applicationRef =
+      `DEMO-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
     document.querySelector("#summary-name").textContent = applicationData.fullName;
-    document.querySelector("#summary-count").textContent = `${applicationData.simCount}回線`;
+    document.querySelector("#summary-route").textContent = applicationData.contractRoute;
+    document.querySelector("#summary-sim-type").textContent = applicationData.simType;
+    document.querySelector("#summary-payment").textContent = applicationData.paymentMethod;
+    document.querySelector("#summary-tel").textContent = applicationData.tel;
+    document.querySelector("#summary-email").textContent = applicationData.email;
+    document.querySelector("#summary-address").textContent = [
+      `〒${applicationData.postalCode}`,
+      `${applicationData.prefecture}${applicationData.city}${applicationData.streetAddress}`,
+      applicationData.building,
+    ]
+      .filter(Boolean)
+      .join(" ");
+    agreement.checked = false;
+    goToEkycButton.disabled = true;
     showStep(2);
     window.setTimeout(unlockAgreementIfRead, 0);
   });
@@ -467,12 +543,17 @@
   );
 
   form.addEventListener("input", (event) => {
+    formDirty = true;
     if (
       event.target.matches("input:not([type='radio']), select") &&
       event.target.getAttribute("aria-invalid") === "true"
     ) {
       validateField(event.target);
     }
+  });
+
+  form.addEventListener("change", () => {
+    formDirty = true;
   });
 
   termsBox.addEventListener("scroll", unlockAgreementIfRead, { passive: true });
@@ -487,17 +568,31 @@
     button.addEventListener("click", () => showStep(Number(button.dataset.backTo)));
   });
 
-  document.addEventListener("completed.pic", () => {
-    if (config.mode !== "live") return;
-    setEkycStatus("本人確認情報を受け付けました。完了画面へ移動します。", "live");
+  window.addEventListener("scroll", requestPageMotion, { passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      if (window.innerWidth > 880 && !mobileMenu.hidden) {
+        closeMobileMenu({ restoreFocus: false });
+      }
+      updateHeroMetrics();
+      requestPageMotion();
+    },
+    { passive: true },
+  );
+
+  window.addEventListener("beforeunload", (event) => {
+    if (!formDirty || currentStep === 4) return;
+    event.preventDefault();
+    event.returnValue = "";
   });
 
-  window.addEventListener("scroll", requestPageMotion, { passive: true });
-  window.addEventListener("resize", requestPageMotion, { passive: true });
+  reducedMotion.addEventListener?.("change", requestPageMotion);
 
-  setMaxBirthdate();
+  setBirthdateLimit();
   showStep(1, { focus: false });
   setupRevealMotion();
+  updateHeroMetrics();
   updatePageMotion();
   window.setTimeout(() => body.classList.add("is-ready"), 280);
 })();

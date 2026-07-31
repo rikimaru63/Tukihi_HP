@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="SHOWCASE One。オンラインでSIMのお申込みから本人確認まで完結します。"
+      content="個人向けSIMサービスの料金・提供条件を確認し、お申込みからオンライン本人確認まで進められるWebサイトのデザイン試作です。"
     >
     <meta name="theme-color" content="#f5f8ff">
-    <title>SHOWCASE One | つながるまでを、もっと軽く。</title>
+    <title>SHOWCASE One（仮称）| SIM申込み体験デザイン</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <script>document.documentElement.classList.add("js");</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -23,7 +25,7 @@
     <a class="skip-link" href="#main">本文へ移動</a>
 
     <div class="page-loader" aria-hidden="true">
-      <span class="loader-word">SHOWCASE</span>
+      <span class="loader-word" translate="no">SHOWCASE</span>
       <span class="loader-line"></span>
     </div>
 
@@ -32,20 +34,22 @@
         <span class="brand-symbol" aria-hidden="true">
           <span></span>
         </span>
-        <span class="brand-word">SHOWCASE</span>
+        <span class="brand-word" translate="no">SHOWCASE</span>
+        <span class="brand-status">DESIGN SAMPLE</span>
       </a>
 
       <nav class="desktop-nav" aria-label="メインナビゲーション">
-        <a href="#service">サービス</a>
-        <a href="#flow">発行までの流れ</a>
+        <a href="#plans">料金・仕様</a>
+        <a href="#compatibility">端末・エリア</a>
+        <a href="#prepare">申込ガイド</a>
         <a href="#security">本人確認</a>
-        <a href="#company">会社情報</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
-      <button class="header-apply" type="button" data-open-application>
-        SIMを申し込む
+      <a class="header-apply" href="#plans">
+        申込前に確認
         <span aria-hidden="true">↗</span>
-      </button>
+      </a>
 
       <button
         class="menu-toggle"
@@ -62,14 +66,13 @@
 
     <div class="mobile-menu" id="mobile-menu" hidden>
       <nav aria-label="モバイルナビゲーション">
-        <a href="#service">サービス</a>
-        <a href="#flow">発行までの流れ</a>
+        <a href="#plans">料金・仕様</a>
+        <a href="#compatibility">端末・エリア</a>
+        <a href="#prepare">申込ガイド</a>
         <a href="#security">本人確認</a>
-        <a href="#company">会社情報</a>
+        <a href="#faq">よくあるご質問</a>
       </nav>
-      <button class="mobile-apply" type="button" data-open-application>
-        SIMを申し込む
-      </button>
+      <a class="mobile-apply" href="#plans">料金・提供条件を確認する</a>
     </div>
 
     <main id="main">
@@ -82,24 +85,27 @@
           <div class="hero-layout">
             <div class="hero-copy">
               <p class="hero-label">
-                <span>SHOWCASE ONE</span>
-                <span>DIGITAL CONNECTIVITY</span>
+                <span translate="no">SHOWCASE ONE / 仮称</span>
+                <span>INDIVIDUAL SIM / DESIGN SAMPLE</span>
               </p>
               <h1>
                 <span class="hero-line">つながるまでを、</span>
                 <span class="hero-line hero-line-accent">もっと軽く。</span>
               </h1>
               <p class="hero-lead">
-                選んで、申し込んで、本人確認。<br>
-                通信の申込みに必要なすべてを、オンラインでひとつに。
+                料金と利用条件を確認して、申し込み、本人確認へ。<br>
+                個人向けSIMの契約判断から手続きまでを、ひとつの体験に。
+              </p>
+              <p class="hero-disclaimer">
+                料金・通信容量・提供回線は正式情報の確定後に掲載します。現在は申込体験のデザイン試作です。
               </p>
               <div class="hero-actions">
-                <button class="primary-cta" type="button" data-open-application>
-                  <span>SIMの発行手続きを始める</span>
-                  <span class="cta-arrow" aria-hidden="true">→</span>
-                </button>
-                <a class="text-link" href="#flow">
-                  発行までの流れを見る
+                <a class="primary-cta" href="#plans">
+                  <span>料金・サービス詳細を見る</span>
+                  <span class="cta-arrow" aria-hidden="true">↓</span>
+                </a>
+                <a class="text-link" href="#prepare">
+                  申込みに必要なもの
                   <span aria-hidden="true">↓</span>
                 </a>
               </div>
@@ -120,8 +126,8 @@
               <div class="sim-card" id="sim-card">
                 <div class="sim-face sim-front">
                   <div class="sim-topline">
-                    <span>SHOWCASE ONE</span>
-                    <span>5G / LTE</span>
+                    <span translate="no">SHOWCASE ONE</span>
+                    <span>NETWORK / SIM</span>
                   </div>
                   <div class="sim-chip" aria-hidden="true">
                     <span class="chip-line chip-line-a"></span>
@@ -139,8 +145,8 @@
                 <div class="sim-face sim-back"></div>
               </div>
               <p class="product-caption">
-                <span>01</span>
-                ONE NETWORK<br>ZERO FRICTION
+                <span>SAMPLE</span>
+                SERVICE CONCEPT<br>NOT FOR SALE
               </p>
             </div>
           </div>
@@ -152,16 +158,115 @@
         </div>
       </section>
 
-      <aside class="brand-rail" aria-label="SHOWCASE Oneの特徴">
-        <p><span>01</span> Simple application</p>
-        <p><span>02</span> Secure identity</p>
-        <p><span>03</span> Seamless connection</p>
+      <aside class="brand-rail" aria-label="契約前に確認できること">
+        <p><span>CLARITY</span> 料金と総費用</p>
+        <p><span>COMPATIBILITY</span> 端末とエリア</p>
+        <p><span>CONTROL</span> 内容を確認して申込み</p>
       </aside>
+
+      <section class="plan-section" id="plans">
+        <div class="plan-heading reveal">
+          <div class="section-index">
+            <span>PLAN &amp; CONDITIONS</span>
+            <span>01</span>
+          </div>
+          <div>
+            <p class="eyebrow">DECIDE BEFORE YOU APPLY</p>
+            <h2>契約前に、<br>知りたいことを全部。</h2>
+          </div>
+          <p>
+            料金だけでなく、回線・対応端末・初期費用・解約条件まで。
+            申込み判断に必要な情報を、同じ場所で比較できる設計です。
+          </p>
+        </div>
+
+        <div class="sample-disclosure reveal" role="note">
+          <span>SAMPLE STATUS</span>
+          <p>
+            この試作では事実未確定の数値を掲載していません。
+            <strong>「正式情報待ち」</strong>は、公開前にクライアント確認が必要な項目です。
+          </p>
+        </div>
+
+        <div class="decision-snapshot reveal">
+          <div><span>月額料金</span><strong>正式情報待ち</strong></div>
+          <div><span>データ容量</span><strong>正式情報待ち</strong></div>
+          <div><span>利用回線</span><strong>正式情報待ち</strong></div>
+          <div><span>音声通話・SMS</span><strong>正式情報待ち</strong></div>
+          <div><span>SIM種別</span><strong>正式情報待ち</strong></div>
+        </div>
+
+        <article class="plan-ledger reveal">
+          <header class="plan-identity">
+            <div>
+              <p>INDIVIDUAL SIM / SAMPLE PLAN</p>
+              <h3>SHOWCASE One <span>仮称</span></h3>
+            </div>
+            <span class="plan-state">仕様策定中</span>
+          </header>
+
+          <div class="plan-ledger-body">
+            <div class="plan-price">
+              <p>月額基本料（税込）</p>
+              <strong>正式情報確定後に掲載</strong>
+              <span>データ容量・通話条件を含む総額を明示します</span>
+            </div>
+
+            <dl class="spec-ledger">
+              <div>
+                <dt>通信</dt>
+                <dd>提供回線 / 4G・5G / エリア</dd>
+                <dd class="spec-status">要確定</dd>
+              </div>
+              <div>
+                <dt>データ</dt>
+                <dd>月間容量 / 超過後速度 / 追加料金</dd>
+                <dd class="spec-status">要確定</dd>
+              </div>
+              <div>
+                <dt>通話</dt>
+                <dd>音声通話 / SMS / 通話オプション</dd>
+                <dd class="spec-status">要確定</dd>
+              </div>
+              <div>
+                <dt>SIM</dt>
+                <dd>物理SIM / eSIM / 対応サイズ</dd>
+                <dd class="spec-status">要確定</dd>
+              </div>
+              <div>
+                <dt>初期費用</dt>
+                <dd>契約事務 / SIM発行 / 配送料</dd>
+                <dd class="spec-status">要確定</dd>
+              </div>
+              <div>
+                <dt>解約条件</dt>
+                <dd>最低利用期間 / 解約料 / 課金終了日</dd>
+                <dd class="spec-status">要確定</dd>
+              </div>
+            </dl>
+
+            <aside class="plan-decision" aria-labelledby="plan-decision-title">
+              <p class="eyebrow">BEFORE APPLICATION</p>
+              <h4 id="plan-decision-title">この3点を確認してから</h4>
+              <ol>
+                <li><span>01</span>端末と利用エリアが対応している</li>
+                <li><span>02</span>月額・初期費用・解約条件に納得した</li>
+                <li><span>03</span>新規／MNPとSIM種別を選んだ</li>
+              </ol>
+              <button class="plan-apply" type="button" data-open-application>
+                <span>申込デモへ進む</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <p class="plan-caution">デモでは個人情報の保存・契約・決済は行いません。</p>
+            </aside>
+          </div>
+        </article>
+      </section>
 
       <section class="statement" id="service">
         <div class="section-index reveal">
           <span>SERVICE</span>
-          <span>01</span>
+          <span>02</span>
         </div>
         <div class="statement-copy reveal">
           <p class="statement-small">通信の手続きに、迷う時間はいらない。</p>
@@ -172,13 +277,13 @@
         </div>
         <div class="statement-detail reveal">
           <p>
-            紙の申込書も、来店も不要。必要な情報を入力し、スマートフォンで本人確認を行えば、
-            発行手続きは完了です。1回線から複数回線まで、オンラインで受け付けます。
+            まず契約条件を確認し、申込内容を選択。その後に契約者情報と重要事項を確認して、
+            スマートフォンで本人確認へ進みます。手続きの現在地と、次に必要なことが常に分かります。
           </p>
-          <button class="inline-apply" type="button" data-open-application>
-            今すぐ発行手続きへ
-            <span aria-hidden="true">↗</span>
-          </button>
+          <a class="inline-apply" href="#prepare">
+            申込み前の準備を確認
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
 
@@ -189,7 +294,7 @@
             <div class="phone-screen">
               <div class="phone-status">
                 <span>9:41</span>
-                <span>5G&nbsp;&nbsp;●</span>
+                <span>SIM&nbsp;&nbsp;●</span>
               </div>
               <div class="phone-connect">
                 <span class="connect-orb"></span>
@@ -198,7 +303,7 @@
               </div>
               <div class="phone-plan">
                 <span>STATUS</span>
-                <strong>発行準備中</strong>
+                <strong>契約内容を確認中</strong>
                 <span class="phone-progress"><span></span></span>
               </div>
             </div>
@@ -208,20 +313,180 @@
 
         <div class="proof-list">
           <article class="proof-item reveal">
-            <p class="proof-code">NO PAPER</p>
-            <h3>オンラインで完結</h3>
-            <p>入力、重要事項の確認、本人確認まで、スマートフォンひとつで進められます。</p>
+            <p class="proof-code">CLEAR FIRST</p>
+            <h3>条件を先に確認</h3>
+            <p>月額だけでなく、初期費用・対応端末・解約条件まで確認してから申込みへ進みます。</p>
           </article>
           <article class="proof-item reveal">
-            <p class="proof-code">ANY COUNT</p>
-            <h3>必要な回線数で</h3>
-            <p>1回線のお申込みから複数回線の発行相談まで、同じ窓口で受け付けます。</p>
+            <p class="proof-code">YOUR ROUTE</p>
+            <h3>選択内容を見失わない</h3>
+            <p>新規／MNP、SIM種別、支払方法を選び、確認画面で契約内容を見直せます。</p>
           </article>
           <article class="proof-item reveal">
             <p class="proof-code">SECURE ID</p>
-            <h3>安全な本人確認</h3>
-            <p>本人確認処理にはProTech ID Checkerを利用する構成です。</p>
+            <h3>本人確認の役割を説明</h3>
+            <p>なぜ撮影が必要か、何を確認するかを案内し、ProTech ID Checkerへ引き継ぐ構成です。</p>
           </article>
+        </div>
+      </section>
+
+      <section class="compatibility-section" id="compatibility">
+        <div class="compatibility-head reveal">
+          <div class="section-index">
+            <span>COMPATIBILITY</span>
+            <span>03</span>
+          </div>
+          <div>
+            <p class="eyebrow">CHECK BEFORE CONTRACT</p>
+            <h2>使えるかを、<br>申し込む前に。</h2>
+          </div>
+          <p>
+            端末・回線エリア・SIM種別は、契約後の「使えなかった」を防ぐ重要な確認項目です。
+            正式公開時は各公式確認ページへ直接つなぎます。
+          </p>
+        </div>
+
+        <div class="compatibility-grid">
+          <article class="compatibility-card reveal">
+            <div class="compatibility-visual" aria-hidden="true">
+              <svg viewBox="0 0 160 120">
+                <rect x="51" y="10" width="58" height="100" rx="12"></rect>
+                <path d="M70 20h20M74 99h12"></path>
+                <circle cx="80" cy="59" r="18"></circle>
+                <path d="m70 59 7 7 14-16"></path>
+              </svg>
+              <span>DEVICE / 01</span>
+            </div>
+            <div>
+              <p class="card-index">01 — DEVICE</p>
+              <h3>対応端末</h3>
+              <p>機種名、OS、周波数帯、SIMロック解除、APN設定の要否を確認できる導線を置きます。</p>
+              <span class="pending-link">対応端末検索：正式情報公開後に接続</span>
+            </div>
+          </article>
+
+          <article class="compatibility-card reveal">
+            <div class="compatibility-visual" aria-hidden="true">
+              <svg viewBox="0 0 160 120">
+                <circle cx="80" cy="63" r="8"></circle>
+                <path d="M59 62a21 21 0 0 1 42 0M45 62a35 35 0 0 1 70 0M30 62a50 50 0 0 1 100 0"></path>
+                <path d="M80 72v30"></path>
+              </svg>
+              <span>NETWORK / 02</span>
+            </div>
+            <div>
+              <p class="card-index">02 — NETWORK</p>
+              <h3>利用回線・エリア</h3>
+              <p>利用する通信網、4G／5Gの対応状況、提供エリア、混雑時の通信制御を明示します。</p>
+              <span class="pending-link">エリア確認：提供回線確定後に接続</span>
+            </div>
+          </article>
+
+          <article class="compatibility-card reveal">
+            <div class="compatibility-visual" aria-hidden="true">
+              <svg viewBox="0 0 160 120">
+                <path d="M34 18h54l18 18v66H34Z"></path>
+                <path d="M88 18v20h18M52 53h35M52 65h35M52 77h23"></path>
+                <rect x="102" y="55" width="27" height="41" rx="5"></rect>
+                <path d="M110 65h11M110 73h11M110 81h7"></path>
+              </svg>
+              <span>SIM TYPE / 03</span>
+            </div>
+            <div>
+              <p class="card-index">03 — SIM TYPE</p>
+              <h3>物理SIM・eSIM</h3>
+              <p>対応するSIM種別、配送の有無、利用開始までの手順を並べ、違いを選びやすくします。</p>
+              <span class="pending-link">提供SIM種別：正式仕様の確定待ち</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="prepare-section" id="prepare">
+        <div class="prepare-head reveal">
+          <div>
+            <p class="eyebrow">APPLICATION CHECKLIST</p>
+            <h2>お申込み前に<br>ご用意ください。</h2>
+          </div>
+          <p>
+            手続きの途中で止まらないよう、必要なものを最初に案内します。
+            対象書類や支払方法は、正式な提供条件だけを掲載します。
+          </p>
+        </div>
+
+        <ol class="prepare-list">
+          <li class="prepare-item reveal">
+            <span class="prepare-number">01</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="13" y="5" width="22" height="38" rx="4"></rect>
+              <circle cx="24" cy="24" r="7"></circle>
+              <path d="M21 11h6M22 38h4"></path>
+            </svg>
+            <div>
+              <h3>カメラ付きスマートフォン</h3>
+              <p>本人確認書類とご本人の撮影に使用します。対応OS・ブラウザは公開前に明示します。</p>
+            </div>
+          </li>
+          <li class="prepare-item reveal">
+            <span class="prepare-number">02</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="6" y="10" width="36" height="28" rx="4"></rect>
+              <circle cx="17" cy="23" r="5"></circle>
+              <path d="M11 33c1-4 3-6 6-6s5 2 6 6M27 19h9M27 25h9M27 31h6"></path>
+            </svg>
+            <div>
+              <h3>指定の本人確認書類</h3>
+              <p>入力する氏名・住所・生年月日と一致する、有効期限内の対象書類をご用意ください。</p>
+            </div>
+          </li>
+          <li class="prepare-item reveal">
+            <span class="prepare-number">03</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="5" y="11" width="38" height="27" rx="4"></rect>
+              <path d="M5 19h38M11 31h11"></path>
+            </svg>
+            <div>
+              <h3>正式に対応する支払手段</h3>
+              <p>ご本人名義などの利用条件を含め、対応ブランド・口座条件を正式情報で案内します。</p>
+            </div>
+          </li>
+          <li class="prepare-item reveal">
+            <span class="prepare-number">04</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="5" y="9" width="38" height="30" rx="4"></rect>
+              <path d="m7 13 17 14 17-14"></path>
+            </svg>
+            <div>
+              <h3>メール・MNP情報</h3>
+              <p>連絡可能なメールアドレスと、番号を引き継ぐ場合に必要な情報をご用意ください。</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="route-board reveal">
+          <div class="route-copy">
+            <p class="eyebrow">CHOOSE YOUR ROUTE</p>
+            <h3>「番号」と「SIM」を<br>先に選ぶ。</h3>
+            <p>申込フォームでは、ご利用方法を選んでから契約者情報を入力します。</p>
+          </div>
+          <div class="route-options">
+            <div>
+              <span>PHONE NUMBER</span>
+              <strong>新しい番号</strong>
+              <p>新規の電話番号で利用を始める方法</p>
+            </div>
+            <div>
+              <span>PHONE NUMBER</span>
+              <strong>今の番号を引継ぐ</strong>
+              <p>MNPで現在の電話番号を引き継ぐ方法</p>
+            </div>
+            <div>
+              <span>SIM FORMAT</span>
+              <strong>物理SIM / eSIM</strong>
+              <p>対応状況と開通方法を確認して選択</p>
+            </div>
+          </div>
+          <p class="route-note">※ 新規／MNP、物理SIM／eSIMの実際の対応可否は正式仕様の確定待ちです。</p>
         </div>
       </section>
 
@@ -229,14 +494,14 @@
         <div class="flow-head">
           <div class="section-index reveal">
             <span>HOW IT WORKS</span>
-            <span>02</span>
+            <span>04</span>
           </div>
           <h2 class="reveal">
-            申し込んだら、<br>
-            あとは待つだけ。
+            迷わず進める、<br>
+            6つのステップ。
           </h2>
           <p class="reveal">
-            発行までの現在地がわかる、4つのステップ。
+            各段階で「何を確認するか」「次に何が起きるか」を説明します。
           </p>
         </div>
 
@@ -244,9 +509,37 @@
           <li class="flow-item reveal">
             <span class="flow-number">01</span>
             <div>
+              <p class="flow-tag">PLAN</p>
+              <h3>料金・提供条件を確認</h3>
+              <p>月額、総費用、データ容量、回線、対応端末、解約条件を確認します。</p>
+            </div>
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <path d="M10 9h28v30H10Z"></path>
+                <path d="M16 17h16M16 24h10M16 31h13"></path>
+              </svg>
+            </span>
+          </li>
+          <li class="flow-item reveal">
+            <span class="flow-number">02</span>
+            <div>
+              <p class="flow-tag">SELECTION</p>
+              <h3>利用方法を選ぶ</h3>
+              <p>新規／MNP、物理SIM／eSIM、支払方法など、契約する内容を選択します。</p>
+            </div>
+            <span class="flow-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="16"></circle>
+                <path d="m17 24 5 5 10-12"></path>
+              </svg>
+            </span>
+          </li>
+          <li class="flow-item reveal">
+            <span class="flow-number">03</span>
+            <div>
               <p class="flow-tag">APPLICATION</p>
-              <h3>申込情報を入力</h3>
-              <p>ご契約者情報、連絡先、希望回線数を入力します。</p>
+              <h3>契約者情報を入力</h3>
+              <p>本人確認書類と同じ氏名、住所、生年月日、連絡先を入力します。</p>
             </div>
             <span class="flow-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48">
@@ -256,11 +549,11 @@
             </span>
           </li>
           <li class="flow-item reveal">
-            <span class="flow-number">02</span>
+            <span class="flow-number">04</span>
             <div>
-              <p class="flow-tag">AGREEMENT</p>
-              <h3>重要事項を確認</h3>
-              <p>ご利用条件と個人情報の取扱いを確認し、同意します。</p>
+              <p class="flow-tag">REVIEW &amp; AGREEMENT</p>
+              <h3>内容・料金・重要事項を確認</h3>
+              <p>申込内容と確定料金を見直し、重要事項と個人情報の取扱いに同意します。</p>
             </div>
             <span class="flow-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48">
@@ -270,11 +563,11 @@
             </span>
           </li>
           <li class="flow-item reveal">
-            <span class="flow-number">03</span>
+            <span class="flow-number">05</span>
             <div>
               <p class="flow-tag">eKYC</p>
               <h3>オンライン本人確認</h3>
-              <p>本人確認書類と顔をスマートフォンのカメラで撮影します。</p>
+              <p>対象書類とご本人を撮影し、本人確認サービスで確認します。</p>
             </div>
             <span class="flow-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48">
@@ -285,11 +578,11 @@
             </span>
           </li>
           <li class="flow-item reveal">
-            <span class="flow-number">04</span>
+            <span class="flow-number">06</span>
             <div>
-              <p class="flow-tag">ISSUE</p>
-              <h3>審査・SIM発行</h3>
-              <p>確認完了後に発行準備を進め、ご登録の連絡先へご案内します。</p>
+              <p class="flow-tag">ISSUE &amp; ACTIVATE</p>
+              <h3>審査・発行・利用開始</h3>
+              <p>審査結果を受け取り、SIMの受取りまたはeSIM設定後に利用を開始します。</p>
             </div>
             <span class="flow-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48">
@@ -312,55 +605,178 @@
         <div class="security-copy reveal">
           <div class="section-index section-index-light">
             <span>IDENTITY &amp; SECURITY</span>
-            <span>03</span>
+            <span>05</span>
           </div>
           <h2>
             本人確認だけは、<br>
             確かな仕組みで。
           </h2>
           <p>
-            SIM発行に必要な本人確認には、ProTech ID Checkerを利用する構成です。
-            SHOWCASEのサイト内で重要事項を確認した後、
-            安全な本人確認画面へ引き継ぎます。
+            SIM契約に必要な本人確認には、株式会社ショーケースが提供する
+            ProTech ID Checkerを利用する構成です。契約サイトで申込内容と重要事項を確認した後、
+            本人確認画面へ引き継ぎます。
           </p>
           <div class="security-notes">
-            <span>SSL暗号化通信</span>
-            <span>カメラ撮影認証</span>
-            <span>IC認証対応予定</span>
+            <span>提供会社を明示</span>
+            <span>取得項目・利用目的を説明</span>
+            <span>失敗時の再試行を案内</span>
+          </div>
+          <div class="security-detail">
+            <p>
+              本番では、利用可能書類・撮影する情報・保存期間・委託先での取扱い・
+              本人確認に失敗した場合の問い合わせ先を、撮影開始前に確認できるようにします。
+            </p>
           </div>
         </div>
       </section>
 
+      <section class="faq-section" id="faq">
+        <div class="faq-head reveal">
+          <div class="section-index">
+            <span>QUESTIONS &amp; ANSWERS</span>
+            <span>06</span>
+          </div>
+          <div>
+            <p class="eyebrow">NO SURPRISES</p>
+            <h2>契約前の疑問を、<br>置き去りにしない。</h2>
+          </div>
+          <p>
+            比較時に確認される質問を先回りして整理しています。
+            正式公開時は、根拠のある確定情報だけで回答します。
+          </p>
+        </div>
+
+        <div class="faq-layout">
+          <div class="faq-list reveal">
+            <details>
+              <summary><span>01</span>月額以外にかかる費用はありますか？</summary>
+              <div>
+                <p>初期契約費用、SIM発行料、配送料、通話料、解約時費用を含め、正式情報の確定後に税込で掲載します。</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>02</span>どの通信回線を利用しますか？</summary>
+              <div>
+                <p>利用回線、4G／5Gの対応、提供エリア、混雑時の通信制御は現在確認中です。公開前に公式エリア確認導線を設置します。</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>03</span>今のスマートフォンは使えますか？</summary>
+              <div>
+                <p>対応機種、OS、周波数帯、SIMロック解除、APN設定の要否を確認できる端末検索ページを正式仕様の確定後に用意します。</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>04</span>今の電話番号を引き継げますか？</summary>
+              <div>
+                <p>MNPの対応可否と必要な情報は正式仕様の確定待ちです。対応する場合は、予約番号が必要なケースと不要なケースを分けて案内します。</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>05</span>物理SIMとeSIMは選べますか？</summary>
+              <div>
+                <p>対応するSIM種別は確認中です。配送の有無、利用開始までの時間、対応端末の違いと一緒に掲載します。</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>06</span>データ容量を使い切るとどうなりますか？</summary>
+              <div>
+                <p>容量超過後の通信速度、追加データ料金、自動課金の有無を正式な料金条件として明示します。</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>07</span>申込みに使える本人確認書類は？</summary>
+              <div>
+                <p>利用可能書類、有効期限、住所変更時の注意点を、株式会社ショーケースの本人確認仕様と契約条件の確定後に掲載します。</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>08</span>SIMはいつ届き、いつ使えますか？</summary>
+              <div>
+                <p>審査目安、発送日数、eSIM発行時期、開通・APN設定の手順は正式な運用フローの確定後に案内します。</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>09</span>解約や申込後のキャンセルはできますか？</summary>
+              <div>
+                <p>最低利用期間、解約方法、解約時費用、初期契約解除制度等の適用条件を、正式な重要事項説明書に記載します。</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>10</span>本人確認に失敗したらどうなりますか？</summary>
+              <div>
+                <p>再撮影、対象書類の変更、中断後の再開方法と、本人確認専用の問い合わせ導線を本番実装時に用意します。</p>
+              </div>
+            </details>
+          </div>
+
+          <aside class="support-panel reveal" aria-labelledby="support-title">
+            <p class="eyebrow">NEED SUPPORT?</p>
+            <h3 id="support-title">迷ったまま、<br>申し込ませない。</h3>
+            <p>
+              オンライン手続きに不安がある方へ、申込前相談・入力中の支援・
+              申込後の状況確認を同じサポート窓口から案内します。
+            </p>
+            <dl>
+              <div><dt>申込前相談</dt><dd>窓口情報の確定待ち</dd></div>
+              <div><dt>受付状況確認</dt><dd>機能要件の確定待ち</dd></div>
+              <div><dt>障害・メンテナンス</dt><dd>掲載先の確定待ち</dd></div>
+            </dl>
+            <span class="support-status">SUPPORT CHANNEL / TO BE CONFIRMED</span>
+          </aside>
+        </div>
+      </section>
+
       <section class="final-cta">
-        <p class="final-kicker reveal">READY WHEN YOU ARE.</p>
+        <p class="final-kicker reveal">UNDERSTAND. CHOOSE. CONNECT.</p>
         <h2 class="reveal">
-          One SIM.<br>
-          Every connection.
+          分かった上で、<br>
+          申し込める。
         </h2>
         <button class="final-apply reveal" type="button" data-open-application>
-          <span>発行手続きを始める</span>
+          <span>申込デモを確認する</span>
           <span class="final-arrow" aria-hidden="true">↗</span>
         </button>
-        <p class="final-note reveal">所要時間の目安 約5分 / デモ版では情報は送信されません</p>
+        <p class="final-note reveal">デモ版では情報の保存・契約・決済・本人確認は行われません</p>
       </section>
     </main>
 
     <footer class="site-footer" id="company">
       <div class="footer-brand">
-        <span class="brand-word">SHOWCASE</span>
-        <p>SHOWCASE Inc. / DESIGN CONCEPT</p>
+        <span class="brand-word" translate="no">SHOWCASE</span>
+        <p>PROVISIONAL BRAND / DESIGN CONCEPT</p>
+        <p class="footer-brand-note">
+          「SHOWCASE One」は試作用の仮称です。販売・契約主体と正式サービス名は確定後に差し替えます。
+        </p>
       </div>
       <div class="footer-message">
         <p>EVERYDAY,<br>CONNECTED.</p>
       </div>
       <nav class="footer-nav" aria-label="フッターナビゲーション">
-        <a href="#service">サービス</a>
+        <a href="#plans">料金・仕様</a>
+        <a href="#compatibility">端末・エリア</a>
+        <a href="#prepare">申込ガイド</a>
         <a href="#flow">発行までの流れ</a>
         <a href="#security">本人確認</a>
-        <button type="button" data-open-application>SIMを申し込む</button>
+        <a href="#faq">よくあるご質問</a>
+        <button type="button" data-open-application>申込デモ</button>
       </nav>
+      <div class="footer-compliance">
+        <p>OPERATOR &amp; LEGAL</p>
+        <dl>
+          <div><dt>販売・契約主体</dt><dd>正式会社情報の確定待ち</dd></div>
+          <div><dt>所在地・代表者</dt><dd>正式会社情報の確定待ち</dd></div>
+          <div><dt>お問い合わせ</dt><dd>正式窓口の確定待ち</dd></div>
+        </dl>
+        <div class="legal-placeholders">
+          <span>利用規約（準備中）</span>
+          <span>重要事項説明書（準備中）</span>
+          <span>プライバシーポリシー（準備中）</span>
+          <span>法定表示（要確認）</span>
+        </div>
+      </div>
       <div class="footer-bottom">
-        <span>© 2026 SHOWCASE Inc.</span>
+        <span>© 2026 DESIGN SAMPLE — LEGAL ENTITY TO BE CONFIRMED</span>
         <span>DESIGN PROTOTYPE / eKYC DEMO</span>
       </div>
     </footer>
@@ -371,8 +787,8 @@
           <div class="application-brand">
             <span class="brand-symbol" aria-hidden="true"><span></span></span>
             <span>
-              <strong>SHOWCASE One</strong>
-              <small>ONLINE APPLICATION</small>
+              <strong>SHOWCASE One（仮称）</strong>
+              <small>APPLICATION EXPERIENCE / DEMO</small>
             </span>
           </div>
           <ol class="application-progress">
@@ -382,7 +798,7 @@
             </li>
             <li data-progress-step="2">
               <span>2</span>
-              <em>重要事項</em>
+              <em>内容・重要事項</em>
             </li>
             <li data-progress-step="3">
               <span>3</span>
@@ -399,8 +815,8 @@
           <section class="application-panel is-active" data-step-panel="1" aria-labelledby="application-title">
             <div class="application-intro">
               <p class="application-step">STEP 1 / APPLICATION</p>
-              <h2 id="application-title">SHOWCASE One お申込み</h2>
-              <p>本人確認書類と同じ情報をご入力ください。</p>
+              <h2 id="application-title">申込内容を選択</h2>
+              <p>契約内容を選び、本人確認書類と同じ情報をご入力ください。</p>
             </div>
 
             <div class="demo-notice">
@@ -408,8 +824,51 @@
               この試作画面では、入力内容を保存・送信しません。実在する個人情報は入力しないでください。
             </div>
 
+            <article class="selected-contract" aria-label="選択中のプラン">
+              <div>
+                <p>SELECTED PLAN / SAMPLE</p>
+                <h3>SHOWCASE One <span>仮称</span></h3>
+              </div>
+              <dl>
+                <div><dt>月額料金</dt><dd>正式情報待ち</dd></div>
+                <div><dt>データ容量</dt><dd>正式情報待ち</dd></div>
+                <div><dt>利用回線</dt><dd>正式情報待ち</dd></div>
+              </dl>
+            </article>
+
             <form id="application-form" novalidate>
               <input type="hidden" name="applicantType" value="individual">
+              <input type="hidden" name="planName" value="SHOWCASE One（仮称）">
+              <input type="hidden" name="simCount" value="1">
+
+              <fieldset class="form-section">
+                <legend>ご利用方法</legend>
+                <p class="form-section-note">選択肢はUI確認用です。実際の提供可否は正式仕様の確定後に反映します。</p>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="contractRoute">電話番号 <span>必須</span></label>
+                    <div class="select-field">
+                      <select id="contractRoute" name="contractRoute" required>
+                        <option value="">選択してください</option>
+                        <option value="新しい電話番号">新しい電話番号（デモ）</option>
+                        <option value="MNPで引継ぎ">今の番号をMNPで引継ぎ（デモ）</option>
+                      </select>
+                    </div>
+                    <p class="field-error" data-error-for="contractRoute" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="simType">SIM種別 <span>必須</span></label>
+                    <div class="select-field">
+                      <select id="simType" name="simType" required>
+                        <option value="">選択してください</option>
+                        <option value="物理SIM">物理SIM（デモ）</option>
+                        <option value="eSIM">eSIM（デモ）</option>
+                      </select>
+                    </div>
+                    <p class="field-error" data-error-for="simType" aria-live="polite"></p>
+                  </div>
+                </div>
+              </fieldset>
 
               <fieldset class="form-section">
                 <legend>ご契約者さま情報</legend>
@@ -421,12 +880,12 @@
                       name="fullName"
                       type="text"
                       autocomplete="name"
-                      placeholder="例）月日 花子"
+                      placeholder="例）月日 花子…"
                       maxlength="100"
                       required
                     >
                     <p class="field-hint">姓と名の間にスペースを入れてください</p>
-                    <p class="field-error" data-error-for="fullName"></p>
+                    <p class="field-error" data-error-for="fullName" aria-live="polite"></p>
                   </div>
                   <div class="field">
                     <label for="fullNameKana">フリガナ <span>必須</span></label>
@@ -435,18 +894,18 @@
                       name="fullNameKana"
                       type="text"
                       autocomplete="off"
-                      placeholder="例）ツキヒ ハナコ"
+                      placeholder="例）ツキヒ ハナコ…"
                       maxlength="100"
                       pattern="^[ァ-ヶー・ 　]+$"
                       required
                     >
                     <p class="field-hint">全角カタカナで入力してください</p>
-                    <p class="field-error" data-error-for="fullNameKana"></p>
+                    <p class="field-error" data-error-for="fullNameKana" aria-live="polite"></p>
                   </div>
                   <div class="field">
                     <label for="birthdate">生年月日 <span>必須</span></label>
                     <input id="birthdate" name="birthdate" type="date" autocomplete="bday" required>
-                    <p class="field-error" data-error-for="birthdate"></p>
+                    <p class="field-error" data-error-for="birthdate" aria-live="polite"></p>
                   </div>
                   <div class="field">
                     <label for="tel">電話番号 <span>必須</span></label>
@@ -455,26 +914,86 @@
                       name="tel"
                       type="tel"
                       autocomplete="tel"
-                      inputmode="tel"
-                      placeholder="例）09012345678"
-                      pattern="^(?:[0-9]|-){10,13}$"
+                      inputmode="numeric"
+                      placeholder="例）09012345678…"
+                      pattern="^0[0-9]{9,10}$"
                       required
                     >
-                    <p class="field-error" data-error-for="tel"></p>
+                    <p class="field-error" data-error-for="tel" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="postalCode">郵便番号 <span>必須</span></label>
+                    <input
+                      id="postalCode"
+                      name="postalCode"
+                      type="text"
+                      autocomplete="postal-code"
+                      inputmode="numeric"
+                      placeholder="例）1400001…"
+                      pattern="^[0-9]{7}$"
+                      required
+                    >
+                    <p class="field-error" data-error-for="postalCode" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="prefecture">都道府県 <span>必須</span></label>
+                    <div class="select-field">
+                      <select id="prefecture" name="prefecture" autocomplete="address-level1" required>
+                        <option value="">選択してください</option>
+                        <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option>
+                        <option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option>
+                        <option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option>
+                        <option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option>
+                        <option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option>
+                        <option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option>
+                        <option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option>
+                        <option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option>
+                        <option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option>
+                        <option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option>
+                        <option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option>
+                        <option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
+                      </select>
+                    </div>
+                    <p class="field-error" data-error-for="prefecture" aria-live="polite"></p>
                   </div>
                   <div class="field field-wide">
-                    <label for="address">現住所 <span>必須</span></label>
+                    <label for="city">市区町村 <span>必須</span></label>
                     <input
-                      id="address"
-                      name="address"
+                      id="city"
+                      name="city"
+                      type="text"
+                      autocomplete="address-level2"
+                      placeholder="例）品川区月日…"
+                      maxlength="100"
+                      required
+                    >
+                    <p class="field-error" data-error-for="city" aria-live="polite"></p>
+                  </div>
+                  <div class="field field-wide">
+                    <label for="streetAddress">番地 <span>必須</span></label>
+                    <input
+                      id="streetAddress"
+                      name="streetAddress"
                       type="text"
                       autocomplete="address-line1"
-                      placeholder="例）東京都品川区月日1-2-3"
-                      maxlength="256"
+                      placeholder="例）1-2-3…"
+                      maxlength="100"
                       required
                     >
                     <p class="field-hint">本人確認書類に記載の住所を省略せず入力してください</p>
-                    <p class="field-error" data-error-for="address"></p>
+                    <p class="field-error" data-error-for="streetAddress" aria-live="polite"></p>
+                  </div>
+                  <div class="field field-wide">
+                    <label for="building">建物名・部屋番号 <span class="optional">任意</span></label>
+                    <input
+                      id="building"
+                      name="building"
+                      type="text"
+                      autocomplete="address-line2"
+                      placeholder="例）SHOWCASEレジデンス101…"
+                      maxlength="100"
+                    >
+                    <p class="field-error" data-error-for="building" aria-live="polite"></p>
                   </div>
                   <div class="field field-wide">
                     <label for="email">メールアドレス <span>必須</span></label>
@@ -483,44 +1002,38 @@
                       name="email"
                       type="email"
                       autocomplete="email"
-                      placeholder="例）hanako@example.jp"
+                      spellcheck="false"
+                      autocapitalize="none"
+                      placeholder="例）hanako@example.jp…"
                       maxlength="100"
                       required
                     >
-                    <p class="field-error" data-error-for="email"></p>
+                    <p class="field-error" data-error-for="email" aria-live="polite"></p>
                   </div>
                 </div>
               </fieldset>
 
               <fieldset class="form-section">
-                <legend>発行内容</legend>
+                <legend>お支払い方法</legend>
+                <p class="form-section-note">実際に利用できる支払方法と名義条件は、正式情報の確定後に反映します。</p>
                 <div class="form-grid">
                   <div class="field">
-                    <label for="simCount">希望回線数 <span>必須</span></label>
-                    <div class="number-field">
-                      <button type="button" data-count-action="minus" aria-label="回線数を1減らす">−</button>
-                      <input id="simCount" name="simCount" type="number" min="1" max="100" value="1" required>
-                      <button type="button" data-count-action="plus" aria-label="回線数を1増やす">＋</button>
-                    </div>
-                    <p class="field-error" data-error-for="simCount"></p>
-                  </div>
-                  <div class="field">
-                    <label for="paymentMethod">お支払い方法 <span>必須</span></label>
+                    <label for="paymentMethod">支払方法（デモ） <span>必須</span></label>
                     <div class="select-field">
                       <select id="paymentMethod" name="paymentMethod" required>
                         <option value="">選択してください</option>
-                        <option value="クレジットカード">クレジットカード</option>
-                        <option value="口座振替">口座振替</option>
+                        <option value="クレジットカード（想定）">クレジットカード（想定）</option>
+                        <option value="口座振替（想定）">口座振替（想定）</option>
                       </select>
                     </div>
-                    <p class="field-error" data-error-for="paymentMethod"></p>
+                    <p class="field-error" data-error-for="paymentMethod" aria-live="polite"></p>
                   </div>
                 </div>
               </fieldset>
 
               <div class="form-actions form-actions-end">
                 <button class="application-next" type="submit">
-                  <span>重要事項を確認する</span>
+                  <span>申込内容と重要事項を確認</span>
                   <span aria-hidden="true">→</span>
                 </button>
               </div>
@@ -532,10 +1045,32 @@
               <p class="application-step">STEP 2 / AGREEMENT</p>
               <h2 id="terms-panel-title">重要事項のご確認</h2>
               <p>
-                <strong id="summary-name">お客さま</strong>の
-                <strong id="summary-count">1回線</strong>のお申込み内容です。
+                入力内容と費用を確認してから、重要事項をご確認ください。
               </p>
             </div>
+
+            <article class="application-review" aria-labelledby="review-title">
+              <header>
+                <p>APPLICATION REVIEW</p>
+                <h3 id="review-title">お申込み内容</h3>
+                <button type="button" data-back-to="1">入力内容を修正</button>
+              </header>
+              <dl>
+                <div><dt>プラン</dt><dd>SHOWCASE One（仮称）</dd></div>
+                <div><dt>月額・初期費用</dt><dd class="review-pending">正式情報待ち</dd></div>
+                <div><dt>電話番号</dt><dd id="summary-route">—</dd></div>
+                <div><dt>SIM種別</dt><dd id="summary-sim-type">—</dd></div>
+                <div><dt>支払方法</dt><dd id="summary-payment">—</dd></div>
+                <div><dt>契約者</dt><dd id="summary-name">—</dd></div>
+                <div><dt>電話番号（連絡先）</dt><dd id="summary-tel">—</dd></div>
+                <div><dt>メール</dt><dd id="summary-email">—</dd></div>
+                <div class="review-wide"><dt>住所</dt><dd id="summary-address">—</dd></div>
+              </dl>
+              <p>
+                月額・初期費用が確定していないため、このデモから実契約には進めません。
+                本番では確定金額を表示してから同意を取得します。
+              </p>
+            </article>
 
             <div class="draft-notice">
               <strong>試作用文面</strong>
@@ -546,7 +1081,7 @@
               <header>
                 <p>SHOWCASE One</p>
                 <h3 id="terms-title">重要事項説明書（試作）</h3>
-                <span>株式会社ショーケース（仮称）</span>
+                <span>正式な販売・契約主体（確定待ち） / 文書版 DEMO-2026-07-31</span>
               </header>
 
               <section>
@@ -561,8 +1096,8 @@
               <section>
                 <h4>2. サービスのお申込み</h4>
                 <p>
-                  お客さまは、本画面に入力した契約者情報、連絡先、希望回線数その他の情報が
-                  正確であることを確認のうえ、SIM発行を申し込みます。お申込み後、
+                  お客さまは、本画面に入力した契約者情報、連絡先、申込内容その他の情報が
+                  正確であることを確認のうえ、選択したプラン、電話番号の取得方法、SIM種別で申し込みます。お申込み後、
                   当社所定の審査および本人確認が完了した場合に発行手続きを進めます。
                 </p>
               </section>
@@ -606,7 +1141,7 @@
               <section>
                 <h4>7. お問い合わせ</h4>
                 <p>
-                  株式会社ショーケース（仮称）<br>
+                  正式な販売・契約主体（確定待ち）<br>
                   SIMサービスお客さま窓口（本番公開時に正式な連絡先を掲載）
                 </p>
               </section>
@@ -614,13 +1149,19 @@
               <p class="terms-end">以上</p>
             </article>
 
-            <p class="scroll-instruction" id="scroll-guide">
+            <p class="scroll-instruction" id="scroll-guide" aria-live="polite">
               <span aria-hidden="true">↓</span>
-              最後までスクロールしてご確認ください
+              内容をご確認ください。最後まで読むと確認済み表示に変わります
             </p>
 
             <label class="agreement-check">
-              <input id="agreement" type="checkbox" disabled>
+              <input
+                id="agreement"
+                name="termsAgreement"
+                type="checkbox"
+                value="agreed"
+                data-terms-version="DEMO-2026-07-31"
+              >
               <span class="check-box" aria-hidden="true"></span>
               <span>
                 重要事項説明書と個人情報の取扱いを確認し、内容に同意します
@@ -675,9 +1216,9 @@
                     デモ版ではカメラを起動せず、撮影データも送信しません。
                   </p>
                   <div class="accepted-documents">
-                    <span>マイナンバーカード</span>
-                    <span>運転免許証</span>
-                    <span>在留カードなど</span>
+                    <span>対象書類一覧：確定待ち</span>
+                    <span>推奨環境：確定待ち</span>
+                    <span>再試行・サポート：実装予定</span>
                   </div>
                   <button class="mock-start" id="simulate-complete" type="button">
                     デモ本人確認を開始
@@ -738,6 +1279,11 @@
         </div>
       </div>
     </dialog>
+
+    <nav class="mobile-action-bar" aria-label="申込みショートカット">
+      <a href="#plans">料金・仕様</a>
+      <button type="button" data-open-application>申込デモ</button>
+    </nav>
 
     <div class="prototype-flag" role="status">
       <span>PROTOTYPE</span>
