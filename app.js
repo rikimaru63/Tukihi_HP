@@ -5,7 +5,7 @@
     mode: "mock",
     scriptUrl: "",
     loadTimeoutMs: 10000,
-    ...(window.TSUKIHI_EKYC_CONFIG || {}),
+    ...(window.SHOWCASE_EKYC_CONFIG || {}),
   };
 
   const root = document.documentElement;
@@ -341,7 +341,7 @@
       vendorStarted = false;
       mockEkyc.hidden = false;
       setEkycStatus(
-        "本番タグが未設定です。ekyc-config.js にショーケース社発行のつきひ用タグを設定してください。",
+        "本番タグが未設定です。ekyc-config.js にeKYC提供元から発行されたSHOWCASE用タグを設定してください。",
         "error",
       );
       return;
@@ -378,7 +378,7 @@
         paymentMethod: applicationData.paymentMethod || "",
       });
       setupCompletionEvent(pic);
-      setEkycStatus("ショーケース社の本人確認サービスに接続しました。", "live");
+      setEkycStatus("オンライン本人確認サービスに接続しました。", "live");
     } catch (error) {
       vendorStarted = false;
       mockEkyc.hidden = false;
@@ -397,7 +397,7 @@
 
     mockEkyc.hidden = false;
     setEkycStatus(
-      "現在はデモモードです。カメラは起動せず、ショーケース社へ情報を送信しません。",
+      "現在はデモモードです。カメラは起動せず、eKYC提供元へ情報を送信しません。",
     );
   }
 

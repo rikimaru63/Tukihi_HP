@@ -1,18 +1,19 @@
-# TSUKIHI SIM 法人サイト一体型プロトタイプ
+# SHOWCASE One 法人サイト一体型プロトタイプ
 
-株式会社つきひの法人サイトTOPを入口に、SIMサービスの説明から発行申込み、重要事項への同意、本人確認までを一つの体験にした試作です。
+SHOWCASEの法人サイトTOPを入口に、SIMサービス「SHOWCASE One」の説明から発行申込み、重要事項への同意、本人確認までを一つの体験にした試作です。社名、ロゴ、サービス名はヒアリング前のデザイン検証用仮案です。
 
 公開デモ：<https://rikimaru63.github.io/Tukihi_HP/>
 
 ## 実装済み
 
+- SHOWCASEの仮ロゴとブランドシステム
 - 法人サイトTOPとSIM発行導線を一体化
 - スクロールに連動するSIMカードの3Dモーション
 - 個人／法人の申込み切替
 - 申込情報入力 → 重要事項確認 → eKYC → 受付完了
 - PC／スマートフォン対応
 - 入力チェック、フォーカス表示、キーボード操作、動きを減らす設定への対応
-- ショーケース社 `ProTech ID Checker` の本番タグを読み込める接続口
+- `ProTech ID Checker` の本番タグを読み込める接続口
 - GitHub ActionsによるGitHub Pages自動公開
 
 初期設定は安全な `mock` モードです。入力内容や撮影データは保存・送信されません。実在する個人情報は入力しないでください。
@@ -27,10 +28,10 @@ python -m http.server 4173
 
 ## ProTech ID Checkerへの接続
 
-ショーケース社から「つきひの本番URL用」として発行されたタグを受領後、`ekyc-config.js` を切り替えます。
+eKYC提供元から「SHOWCASEの本番URL用」として発行されたタグを受領後、`ekyc-config.js` を切り替えます。
 
 ```js
-window.TSUKIHI_EKYC_CONFIG = Object.freeze({
+window.SHOWCASE_EKYC_CONFIG = Object.freeze({
   mode: "live",
   scriptUrl: "https://app.protechidchecker.com/apps/orgXXXX",
   loadTimeoutMs: 10000,
@@ -41,10 +42,10 @@ window.TSUKIHI_EKYC_CONFIG = Object.freeze({
 
 ## 本番化に必要なもの
 
-- つきひの正式な会社情報、ブランド素材、SIMプラン・料金
+- SHOWCASEの正式な会社情報、ブランド素材、SIMプラン・料金
 - 正式な申込項目と業務フロー
 - 正式な重要事項説明書、利用規約、個人情報の取扱い
-- ショーケース社が発行する専用タグとテスト環境
+- eKYC提供元が発行する専用タグとテスト環境
 - 完了URL、受付ID・審査結果の受取方法
 - 申込情報を保存する場合のバックエンド、暗号化、権限管理、監査ログ
 - エラー、離脱、再申請、審査NG時の運用
